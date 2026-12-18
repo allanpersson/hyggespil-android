@@ -26,7 +26,6 @@ import com.google.android.gms.ads.AdSize
 import com.google.android.gms.ads.AdView
 import com.google.android.gms.ads.MobileAds
 import com.google.android.gms.ads.RequestConfiguration
-import com.google.android.gms.ads.RequestConfiguration.MaxAdContentRating
 import com.google.android.ump.ConsentRequestParameters
 import com.google.android.ump.UserMessagingPlatform
 import java.util.Locale
@@ -160,7 +159,7 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
         if (annoncerStartet) return
         annoncerStartet = true
         val konfig = RequestConfiguration.Builder()
-            .setMaxAdContentRating(MaxAdContentRating.PG)
+            .setMaxAdContentRating(RequestConfiguration.MAX_AD_CONTENT_RATING_PG)
             .build()
         MobileAds.setRequestConfiguration(konfig)
         MobileAds.initialize(this) {
