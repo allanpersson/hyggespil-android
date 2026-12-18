@@ -29,6 +29,9 @@ jobs:
     name: Byg, lint og udgiv APK
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      ADMOB_APP_ID: ${{ secrets.ADMOB_APP_ID }}
+      ADMOB_BANNER_ID: ${{ secrets.ADMOB_BANNER_ID }}
     steps:
       - name: Hent Android-projektet
         uses: actions/checkout@v4
