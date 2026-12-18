@@ -5,6 +5,8 @@
          fælles rum fra hver sin telefon (krypteret via ntfy.sh). Uden et rum
          foregår alt lokalt i appen. -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Annoncer (AdMob) bruger reklame-id til relevans og måling. -->
+    <uses-permission android:name="com.google.android.gms.permission.AD_ID" />
 
     <application
         android:allowBackup="false"
@@ -14,6 +16,10 @@
         android:supportsRtl="true"
         android:usesCleartextTraffic="false"
         android:theme="@style/Theme.Hyggespil">
+
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="${admobAppId}" />
 
         <activity
             android:name=".MainActivity"
