@@ -5,11 +5,15 @@ import android.content.Intent
 import android.os.Build
 import android.os.Bundle
 import android.speech.tts.TextToSpeech
+import android.view.Gravity
+import android.view.View
+import android.view.ViewGroup
 import android.webkit.JavascriptInterface
 import android.webkit.WebResourceRequest
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import android.widget.LinearLayout
 import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -17,11 +21,23 @@ import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.webkit.WebViewAssetLoader
+import com.google.android.gms.ads.AdRequest
+import com.google.android.gms.ads.AdSize
+import com.google.android.gms.ads.AdView
+import com.google.android.gms.ads.MaxAdContentRating
+import com.google.android.gms.ads.MobileAds
+import com.google.android.gms.ads.RequestConfiguration
+import com.google.android.ump.ConsentRequestParameters
+import com.google.android.ump.UserMessagingPlatform
 import java.util.Locale
 
 class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
 
     private lateinit var web: WebView
+    private lateinit var root: LinearLayout
+    private var annonce: AdView? = null
+    private var hjem = true
+    private var annoncerStartet = false
     private var tts: TextToSpeech? = null
     private var taleKlar = false
 
@@ -36,16 +52,21 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
         tts = TextToSpeech(this, this)
 
         /* Kant-til-kant: på Android 15+ tegnes siden under status- og
-           navigationslinjen. Vi lægger selv sikkerhedsmargenen på WebView'en,
-           så hverken topkort eller fod forsvinder under systemlinjerne. */
+           navigationslinjen. Vi lægger selv sikkerhedsmargenen på rodlayoutet,
+           så hverken topkort, fod eller annoncebanner forsvinder under systemlinjerne. */
         WindowCompat.setDecorFitsSystemWindows(window, false)
         WindowInsetsControllerCompat(window, window.decorView).apply {
             isAppearanceLightStatusBars = false
             isAppearanceLightNavigationBars = false
         }
 
+        root = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setBackgroundColor(0xFF0F0A24.toInt())
+        }
         web = WebView(this)
-        setContentView(web)
+        root.addView(web, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
+        setContentView(root)
 
         /* Tilbageknappen (både hardware og gestus): spillet får først lov at lukke
            en dialog eller gå hjem fra et spil. Først hvis det ikke kan, lukkes appen. */
@@ -57,7 +78,7 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
             }
         })
         web.setBackgroundColor(0xFF0F0A24.toInt())
-        ViewCompat.setOnApplyWindowInsetsListener(web) { v, insets ->
+        ViewCompat.setOnApplyWindowInsetsListener(root) { v, insets ->
             val b = insets.getInsets(
                 WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
             )
@@ -94,6 +115,7 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
             override fun onPageFinished(view: WebView, url: String) {
                 super.onPageFinished(view, url)
                 indsætTaleBro()
+                indsætAnnonceBro()
             }
 
             override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
@@ -109,6 +131,69 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
 
         web.addJavascriptInterface(this, "AndroidVaerktoej")
         web.loadUrl("https://appassets.androidplatform.net/assets/www/hs.html")
+
+        startSamtykke()
+    }
+
+    /* Google UMP: spørger om samtykke (GDPR/EEA med mere), før annoncer startes.
+       Uden samtykke vises ingen annoncer. */
+    private fun startSamtykke() {
+        val params = ConsentRequestParameters.Builder()
+            .setTagForUnderAgeOfConsent(false)
+            .build()
+        val info = UserMessagingPlatform.getConsentInformation(this)
+        info.requestConsentInfoUpdate(
+            this,
+            params,
+            {
+                UserMessagingPlatform.loadAndShowConsentFormIfRequired(this) {
+                    if (info.canRequestAds()) startAnnoncer()
+                }
+            },
+            {
+                if (info.canRequestAds()) startAnnoncer()
+            }
+        )
+    }
+
+    private fun startAnnoncer() {
+        if (annoncerStartet) return
+        annoncerStartet = true
+        val konfig = RequestConfiguration.Builder()
+            .setMaxAdContentRating(MaxAdContentRating.PG)
+            .build()
+        MobileAds.setRequestConfiguration(konfig)
+        MobileAds.initialize(this) {
+            runOnUiThread { opretAnnonce() }
+        }
+    }
+
+    /* Minimalt forstyrrende: én banner nederst, kun når spillet viser forsiden.
+       Under selve spillet skjules den, så den ikke dækker spillefladen. */
+    private fun opretAnnonce() {
+        if (annonce != null || isFinishing || isDestroyed) return
+        val adView = AdView(this)
+        adView.adUnitId = BuildConfig.ADMOB_BANNER_ID
+        adView.setAdSize(AdSize.BANNER)
+        adView.loadAd(AdRequest.Builder().build())
+        val lp = LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.WRAP_CONTENT,
+            LinearLayout.LayoutParams.WRAP_CONTENT
+        )
+        lp.gravity = Gravity.CENTER_HORIZONTAL
+        root.addView(adView, lp)
+        annonce = adView
+        opdaterAnnonce()
+    }
+
+    private fun opdaterAnnonce() {
+        annonce?.visibility = if (hjem) View.VISIBLE else View.GONE
+    }
+
+    @JavascriptInterface
+    fun setHjem(erHjem: Boolean) {
+        hjem = erHjem
+        runOnUiThread { opdaterAnnonce() }
     }
 
     /* Android kan tale dansk, også hvor WebView'en ikke kan. Broen giver spillet
@@ -127,6 +212,27 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
                 getVoices: function(){ return []; },
                 speaking: false, pending: false, paused: false
               };
+            })();
+            """.trimIndent(), null
+        )
+    }
+
+    /* Fortæller Android, om spillskærmen viser forsiden (hvor banneret må vises)
+       eller et spil (hvor det skjules). Wrapper render(), så det følger med uden
+       ændringer i selve spillet. */
+    private fun indsætAnnonceBro() {
+        web.evaluateJavascript(
+            """
+            (function(){
+              if (window.__androidAnnonceBro) return; window.__androidAnnonceBro = true;
+              function opdater(){
+                try { AndroidVaerktoej.setHjem(!!(window.hsSpil && window.hsSpil.view === 'home')); } catch(e){}
+              }
+              if (typeof window.render === 'function') {
+                var r = window.render;
+                window.render = function(){ opdater(); return r.apply(this, arguments); };
+              }
+              opdater();
             })();
             """.trimIndent(), null
         )
@@ -159,6 +265,8 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
     override fun onDestroy() {
         tts?.stop()
         tts?.shutdown()
+        annonce?.destroy()
+        annonce = null
         web.destroy()
         super.onDestroy()
     }
