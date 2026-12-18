@@ -42,10 +42,17 @@ for base, mapper, filer in os.walk(KILDE):
 with open(os.path.join(MÅL, "extra.json"), "w", encoding="utf-8") as h:
     json.dump({}, h)
 
+# Voksenpuljerne (18+) er ikke med i Play-udgaven. Filerne erstattes af tomme
+# stumper, så spillet stadig kan indlæse dem uden 404, men teksterne ikke ligger i APK'en.
+for voksenfil in ("p8.js", "p9.js", "q9.js", "qa.js"):
+    with open(os.path.join(MÅL, voksenfil), "w", encoding="utf-8") as h:
+        h.write("/* Voksenindhold (18+) er ikke med i Play-udgaven. */\n")
+
 # Appens egne flag: Android-appen kører lokalt og er Play-udgaven, så spillet
 # skjuler Home Assistant- og Music Assistant-valg og links til køb uden for butikken.
 with open(os.path.join(MÅL, "hs-app.js"), "w", encoding="utf-8") as h:
-    h.write("window.HSA = { android: true, play: true };\n")
+    # Play-udgaven har ikke voksenafsnittet (18+): teksterne er for eksplicitte til Google Play.
+    h.write("window.HSA = { android: true, play: true, udenVoksen: true };\n")
 
 version = json.load(open(os.path.join(SPIL, "custom_components", "hyggespil", "manifest.json"),
                         encoding="utf-8"))["version"]
