@@ -9,6 +9,15 @@ val spillVersion = (findProperty("versionName") as String?) ?: "0.0.0"
 val dele = (0..3).map { spillVersion.split(".").getOrNull(it)?.toIntOrNull() ?: 0 }
 val spillKode = dele[0] * 1000000 + dele[1] * 10000 + dele[2] * 100 + dele[3]
 
+/* AdMob: rigtige id'er sendes ind som -PadmobAppId/-PadmobBannerId eller miljøvariabler
+   i CI. Uden dem bruges Googles officielle test-id'er (kun til udvikling/test). */
+val admobAppId = (findProperty("admobAppId") as String?)?.takeIf { it.isNotBlank() }
+    ?: System.getenv("ADMOB_APP_ID")?.takeIf { it.isNotBlank() }
+    ?: "ca-app-pub-3940256099942544~3347511713"
+val admobBannerId = (findProperty("admobBannerId") as String?)?.takeIf { it.isNotBlank() }
+    ?: System.getenv("ADMOB_BANNER_ID")?.takeIf { it.isNotBlank() }
+    ?: "ca-app-pub-3940256099942544/6300978111"
+
 android {
     namespace = "dk.allanpersson.hyggespil"
     compileSdk = 36
@@ -19,6 +28,8 @@ android {
         targetSdk = 36
         versionCode = spillKode
         versionName = spillVersion
+        manifestPlaceholders["admobAppId"] = admobAppId
+        buildConfigField("String", "ADMOB_BANNER_ID", "\"$admobBannerId\"")
         resourceConfigurations += listOf("da", "en")
     }
 
@@ -76,4 +87,6 @@ dependencies {
     implementation("androidx.appcompat:appcompat:1.7.0")
     implementation("androidx.core:core-ktx:1.15.0")
     implementation("androidx.webkit:webkit:1.12.1")
+    implementation("com.google.android.gms:play-services-ads:25.6.0")
+    implementation("com.google.android.ump:user-messaging-platform:4.0.0")
 }
