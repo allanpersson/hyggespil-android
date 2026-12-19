@@ -25,10 +25,15 @@ ansøges om produktion.
 - Feedbackkanal: https://github.com/allanpersson/hyggespil/issues
 - Release: **0.2.174.4** (versionCode `37404`), sendt til gennemgang sammen med butiksside og
   app-content-erklæringer
-- Testere: e-mail-listen **Hygge Games testere** er oprettet og tilknyttet sporet med 1 bruger
-  (`allanpersson81@gmail.com`). Tilføj mindst 11 flere testeres Gmail-adresser under **Testers →
-  Hygge Games testere** (eller vælg en Google-gruppe). Testerne skal selv tilmelde sig via linket,
-  når release er godkendt.
+- Testere: e-mail-listen **Hygge Games testere** har 1 bruger (`allanpersson81@gmail.com`).
+  Derudover er Google-gruppen **Hygge Games testere** (`hygge-games-testere@googlegroups.com`,
+  https://groups.google.com/g/hygge-games-testere) oprettet med «Alle kan deltage» og tilføjet som
+  testerliste i Play Console; ændringen er sendt til Googles gennemgang. Testerne skal være medlem
+  af gruppen og derefter tilmelde sig via opt-in-linket:
+  https://play.google.com/apps/testing/dk.allanpersson.hyggespil
+- Annonce på **12apptesters.eu**: https://12apptesters.eu/app.php?id=78 (oprettet 19. december
+  2026). Testere skal være medlem af Google-gruppen, tilmelde sig testen, installere appen og uploade
+  et skærmbillede; udvikleren bekræfter skærmbilledet i «My area» på 12apptesters.
 
 ## Erklæringer og butiksside (udfyldt)
 
