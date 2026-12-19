@@ -10,7 +10,7 @@ så den kan spilles uden forbindelse til Home Assistant.
 Rettelser, der kun vedrører Android-appen, får et fjerde tal (`0.2.174.3`). CI tjekker jævnligt, om
 der er en ny spilversion, den skal bygge.
 
-**Seneste version:** `0.2.174.3` (versionCode `37403`).
+**Seneste version:** `0.2.174.4` (versionCode `37404`).
 
 ## Google Play
 
@@ -21,7 +21,7 @@ Appen er oprettet i Google Play Console som den gratis app **Hygge Games**:
 - **Kategori:** Spil › Trivia
 - **Butiksside:** engelsk (standard) og dansk i `fastlane/metadata/android/`
 - **Privatlivspolitik:** https://allanpersson.github.io/hyggespil/privacy.html (dansk: `privacy-da.html`)
-- **Status:** Lukket test (Closed testing – Alpha) med 0.2.174.3 og 178 lande/regioner er sendt til
+- **Status:** Lukket test (Closed testing – Alpha) med 0.2.174.4 og 178 lande/regioner er sendt til
   gennemgang. Produktion kræver, at testsporet har mindst **12 tilmeldte testere i 14 dage**.
 
 Play-udgaven indeholder **ikke voksenafsnittet (🔞)**. Det er slået fra med flaget `udenVoksen` i
@@ -70,7 +70,7 @@ Hver release bygger både APK og AAB. AAB'en bruges til Google Play.
 - Musik, bip og spil-logik som i browseren
 - Hardware- og gestus-tilbage går tilbage i appen, før appen lukkes
 - Alt indhold ombrydes inden for skærmens bredde; musik kan altid slås fra
-- Samtykkedialog til annoncer i EØS/UK/Schweiz via Google UMP
+- Samtykkedialog til annoncer i EØS/UK/Schweiz via Google UMP samt et lille «Annonceindstillinger»-link på forsiden, så samtykket kan ændres
 
 Home Assistant-funktioner (lys-automation, fælles rum, sensor) kræver, at spillet kører i Home
 Assistants panel. App'en her er den **lokale** udgave til telefon og tablet.
@@ -79,8 +79,8 @@ Assistants panel. App'en her er den **lokale** udgave til telefon og tablet.
 
 ```bash
 python tools/synk_spil.py ../hyggespil-hacs   # kopiér spillets filer ind i assets
-gradle assembleRelease -PversionName=0.2.174.3   # APK
-gradle bundleRelease -PversionName=0.2.174.3     # AAB til Play
+gradle assembleRelease -PversionName=0.2.174.4   # APK
+gradle bundleRelease -PversionName=0.2.174.4     # AAB til Play
 ```
 
 CI gør det samme automatisk (`.github/workflows/apk.yml`) og lægger begge filer på en release med

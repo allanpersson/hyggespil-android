@@ -1,5 +1,10 @@
 # Ændringslog – Hygge Games til Android
 
+## 0.2.174.4 (19. december 2026)
+
+- Tilføjet «Annonceindstillinger»/«Ad settings»-link på forsiden, når Google UMP kræver det, så samtykket kan ændres eller trækkes tilbage. Linket skjules under spil ligesom banneret.
+- Release 0.2.174.4 (versionCode `37404`) med rigtige AdMob-id'er sendt til gennemgang i den lukkede test.
+
 ## 0.2.174.3 (19. december 2026)
 
 - Rigtige AdMob-id'er sat via GitHub-secrets (app-id `ca-app-pub-5955032566285392~3725057665` og banner `ca-app-pub-5955032566285392/2005102682`); test-id'er bruges kun uden secrets.

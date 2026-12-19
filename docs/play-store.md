@@ -23,7 +23,7 @@ ansøges om produktion.
 - Spor: **Closed testing – Alpha** (`tracks/4698815585199844341`)
 - Lande/regioner: alle 178
 - Feedbackkanal: https://github.com/allanpersson/hyggespil/issues
-- Release: **0.2.174.3** (versionCode `37403`), sendt til gennemgang sammen med butiksside og
+- Release: **0.2.174.4** (versionCode `37404`), sendt til gennemgang sammen med butiksside og
   app-content-erklæringer
 - Testere: **mangler** – opret en e-mail-liste under fanen **Testers** og tilføj de 12 testeres
   Gmail-adresser, eller vælg en Google-gruppe. Testerne skal selv tilmelde sig via linket, når
@@ -66,7 +66,7 @@ gh workflow run "Android APK" -R allanpersson/hyggespil-android -f tving=true
 
 Workflowet kopierer spillet fra `allanpersson/hyggespil`, erstatter voksenfilerne med tomme
 stumper, indlæser AdMob-id'er fra secrets, bygger APK + AAB og lægger dem på GitHub-releases.
-Næste Android-rettelse får `0.2.174.4`; en ny spilversion får spillets versionsnummer.
+Næste Android-rettelse får `0.2.174.5`; en ny spilversion får spillets versionsnummer.
 
 Play-materialet ligger i `fastlane/metadata/android/en-US` og `da-DK` (tekster, ikon, feature-graphic
 og seks skærmbilleder i 1080×1920).
