@@ -25,9 +25,10 @@ ansøges om produktion.
 - Feedbackkanal: https://github.com/allanpersson/hyggespil/issues
 - Release: **0.2.174.4** (versionCode `37404`), sendt til gennemgang sammen med butiksside og
   app-content-erklæringer
-- Testere: **mangler** – opret en e-mail-liste under fanen **Testers** og tilføj de 12 testeres
-  Gmail-adresser, eller vælg en Google-gruppe. Testerne skal selv tilmelde sig via linket, når
-  release er godkendt.
+- Testere: e-mail-listen **Hygge Games testere** er oprettet og tilknyttet sporet med 1 bruger
+  (`allanpersson81@gmail.com`). Tilføj mindst 11 flere testeres Gmail-adresser under **Testers →
+  Hygge Games testere** (eller vælg en Google-gruppe). Testerne skal selv tilmelde sig via linket,
+  når release er godkendt.
 
 ## Erklæringer og butiksside (udfyldt)
 
@@ -54,6 +55,8 @@ ansøges om produktion.
 - App-id: `ca-app-pub-5955032566285392~3725057665`
 - Bannerenhed «Hygge Games banner - hjem»: `ca-app-pub-5955032566285392/2005102682`
 - ID'erne er sat som GitHub-secrets i `allanpersson/hyggespil-android` og bruges ved CI-byg.
+- Google UMP viser samtykkedialog før annoncer; når UMP kræver det, vises linket «Annonceindstillinger»
+  (engelsk: «Ad settings») på forsiden, så samtykket kan ændres eller trækkes tilbage.
 - Efter Play-godkendelse: link AdMob-appen til butikssiden under **Appindstillinger → Oplysninger
   om appbutikker → Tilføj** og afvent AdMobs app-gennemgang.
 - Byg uden secrets bruger Googles test-id'er og giver ingen indtjening.
