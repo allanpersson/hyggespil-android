@@ -1,11 +1,15 @@
-Hyggespil er de danske selskabsspil til én fælles skærm – telefon, tablet eller tv.
+Hygge Games samler venner og familie om én skærm — telefon, tablet eller tv. Spil quiz, gåder, ordspil, musik- og filmquizzer, børnespil og festlege sammen.
 
-Spil quiz, gåder, ordspil, musik- og filmquizzer, børnespil og festlege sammen. Alt indhold er på dansk og skrevet til Hyggespil.
+• Over 90 spil og titusindvis af spørgsmål, opgaver og kort
+• Quiz, sandt eller falsk, gåder, ordspil, gættelege og festlege
+• Musik- og filmquizzer efter årti, genre og tema
+• Børnespil med alderstilpassede spørgsmål
+• Spil sammen på én enhed — eller fra hver sin telefon med et fælles rum
+• Spillets data bliver på din enhed, og du behøver ingen konto
+• Virker offline, så en dårlig forbindelse ikke stopper aftenen
 
-• Over 90 spil og tusindvis af spørgsmål, opgaver og kort
-• Musik- og filmquizzer med årtier, genrer, MGP og dansk film
-• Børnespil med alderstilpasning
-• Spil sammen på flere telefoner via Home Assistant
-• Virker uden konto og uden reklamer – alt foregår på din enhed
+Hovedindholdet er på dansk, og brugerfladen findes på dansk og engelsk.
 
-Appen er den lokale udgave af Hyggespil. Vil du have lys-automation, fælles rum og oplæsning via Home Assistant, så brug spillets panel i Home Assistant.
+Hygge Games er lavet til hyggelige aftener med venner og familie. Android-appen er gratis og støttes af et lille banner på forsiden — aldrig under et spil.
+
+Home Assistant-udgaven tilføjer lysautomation, fælles rum og oplæsning via Home Assistant.

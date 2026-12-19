@@ -1,58 +1,80 @@
-# Google Play — sådan kommer appen derop
+# Google Play – Hygge Games
 
-Appen er bygget, så den kan publiceres uden omskrivning. AAB-filen bygges ved hver release
-(`app-release.aab` i artifact og på udgivelsen).
+Status pr. 19. december 2026.
 
-## 1. Signeringsnøgle
+## App og konto
 
-Play kræver en fast nøgle. Lav den én gang og gem den sikkert:
+| | |
+|---|---|
+| Udviklerkonto | Pepe Software (personlig konto, id `8820945240247995778`) |
+| App | **Hygge Games** |
+| App-id i Play Console | `4974273949173264374` |
+| Pakkenavn | `dk.allanpersson.hyggespil` |
+| Type / pris | Spil / gratis |
+| Kategori | Spil › Trivia |
+| Standardsprog | Engelsk (USA), dansk oversættelse tilføjet |
+| Privatlivspolitik | https://allanpersson.github.io/hyggespil/privacy.html (dansk: `privacy-da.html`) |
+
+## Første udgivelse – lukket test
+
+Den personlige Play-konto kræver en lukket test med mindst **12 testere i 14 dage**, før der kan
+ansøges om produktion.
+
+- Spor: **Closed testing – Alpha** (`tracks/4698815585199844341`)
+- Lande/regioner: alle 178
+- Feedbackkanal: https://github.com/allanpersson/hyggespil/issues
+- Release: **0.2.174.3** (versionCode `37403`), sendt til gennemgang sammen med butiksside og
+  app-content-erklæringer
+- Testere: **mangler** – opret en e-mail-liste under fanen **Testers** og tilføj de 12 testeres
+  Gmail-adresser, eller vælg en Google-gruppe. Testerne skal selv tilmelde sig via linket, når
+  release er godkendt.
+
+## Erklæringer og butiksside (udfyldt)
+
+- **Annoncer:** Ja, appen indeholder annoncer (AdMob-banner på forsiden, aldrig under spil)
+- **Annoncerings-id:** Ja; formål: appfunktionalitet, analyse, annoncering/marketing, sikkerhed og
+  svindelforebyggelse. Tilladelsen `com.google.android.gms.permission.AD_ID` er i manifestet.
+- **Datasikkerhed:** Indsamles/deles: omtrentlig placering, appinteraktioner, crash logs,
+  diagnostik samt enheds-id'er. Krypteret under overførsel. Ingen kontooprettelse.
+  Formål: annoncering/marketing, analyse, svindelforebyggelse og sikkerhed. Ikke behandlet
+  kortvarigt. Data slettes ikke automatisk efter 90 dage via en særlig slettefunktion; brugeren
+  sletter lokale spildata ved at rydde appens data eller afinstallere.
+- **Indholdsklassificering (IARC):** spørgeskemaet udfyldt ud fra Play-udgaven uden voksenafsnit.
+  ESRB Teen, PEGI 12, USK 12, ACB Uegnet for børn (genereret af IARC).
+- **Målgruppe:** 13-15, 16-17, 18+ (13+ og ældre)
+- **Loginoplysninger:** ingen dele er begrænset af login (alt indhold kan tilgås uden konto)
+- **Offentlige myndigheder, finansielle funktioner og sundhed:** Nej / ingen
+- **Indhold:** voksenafsnittet (🔞) er ikke med i Play-bygget; kun Home Assistant-udgaven har det
+  (låst bag aldersbekræftelse og kode).
+
+## Annoncer (AdMob)
+
+- AdMob-kontoen er oprettet med betalingsprofil; kontoen afventer Googles godkendelse.
+- App i AdMob: **Hygge Games** (Android), internt id `3725057665`
+- App-id: `ca-app-pub-5955032566285392~3725057665`
+- Bannerenhed «Hygge Games banner - hjem»: `ca-app-pub-5955032566285392/2005102682`
+- ID'erne er sat som GitHub-secrets i `allanpersson/hyggespil-android` og bruges ved CI-byg.
+- Efter Play-godkendelse: link AdMob-appen til butikssiden under **Appindstillinger → Oplysninger
+  om appbutikker → Tilføj** og afvent AdMobs app-gennemgang.
+- Byg uden secrets bruger Googles test-id'er og giver ingen indtjening.
+
+## Byg og udgiv
 
 ```bash
-keytool -genkeypair -v -keystore hyggespil.jks -alias hyggespil \
-  -keyalg RSA -keysize 4096 -validity 10000
+gh workflow run "Android APK" -R allanpersson/hyggespil-android -f tving=true
 ```
 
-Læg den i repoets secrets som:
+Workflowet kopierer spillet fra `allanpersson/hyggespil`, erstatter voksenfilerne med tomme
+stumper, indlæser AdMob-id'er fra secrets, bygger APK + AAB og lægger dem på GitHub-releases.
+Næste Android-rettelse får `0.2.174.4`; en ny spilversion får spillets versionsnummer.
 
-| Secret | Indhold |
-|---|---|
-| `ANDROID_KEYSTORE_BASE64` | `base64 -w0 hyggespil.jks` |
-| `ANDROID_KEYSTORE_PASSWORD` | nøglens adgangskode |
-| `ANDROID_KEY_ALIAS` | `hyggespil` |
-| `ANDROID_KEY_PASSWORD` | nøgleadgangskoden |
+Play-materialet ligger i `fastlane/metadata/android/en-US` og `da-DK` (tekster, ikon, feature-graphic
+og seks skærmbilleder i 1080×1920).
 
-Uden secrets signeres release-APK'en med debug-nøglen, så den stadig kan installeres lokalt — men
-den kan **ikke** uploades til Play.
+## Næste skridt
 
-> Play bruger «Play App Signing»: den nøgle, du uploader med, er kun upload-nøglen. Gem den alligevel
-> — uden den kan du ikke opdatere appen.
-
-## 2. App-identitet
-
-- **Package:** `dk.allanpersson.hyggespil`
-- **versionName:** spillets version (fx `0.2.43`)
-- **versionCode:** `major*10000 + minor*100 + patch` (fx `20043`), så hver udgivelse kan opdateres
-
-## 3. Butiksmetadata
-
-`fastlane/metadata/android/da-DK/` indeholder titel, kort og lang beskrivelse samt changelogs.
-Tilføj selv:
-
-- **Ikon:** 512×512 PNG (32-bit)
-- **Feature-grafik:** 1024×500 PNG
-- **Skærmbilleder:** mindst 2 i telefonformat (tag dem fra appen)
-- **Privatlivspolitik:** appen indsamler **ingen** data og har ingen analyse eller reklamer.
-  Læg en kort erklæring op (fx på GitHub Pages) og indsæt linket i Play Console.
-- **Indholdsdeklaration:** «Spil», ikke rettet mod børn under 13 (der er voksenindhold bag 🔞).
-- **Data safety:** ingen indsamling, ingen deling, ingen sporing.
-
-## 4. Upload
-
-Play Console → **Test → Intern test** først:
-
-1. Opret app med package `dk.allanpersson.hyggespil`.
-2. Upload `hyggespil-x.y.z.aab` fra den seneste release.
-3. Udfyld butiksprofilen og data safety.
-4. Send til gennemsyn.
-
-Ved nye spilversioner: hent den nye AAB fra releasen og upload igen — versionCode stiger automatisk.
+1. Afvent gennemgangen af 0.2.174.3 (typisk under 7 dage).
+2. Opret testerlisten med 12 testere og del tilmeldingslinket; kør lukket test i 14 dage.
+3. Link AdMob-appen til butikssiden og få AdMobs app-gennemgang.
+4. Ansøg om produktion i Play Console, når 12 testere har været tilmeldt i 14 dage.
+5. Efter produktion: overvåg anmeldelser, nedbrud og indtjening i Play Console og AdMob.
