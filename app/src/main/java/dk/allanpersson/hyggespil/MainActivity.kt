@@ -14,6 +14,7 @@ import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.LinearLayout
+import android.widget.TextView
 import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -26,6 +27,7 @@ import com.google.android.gms.ads.AdSize
 import com.google.android.gms.ads.AdView
 import com.google.android.gms.ads.MobileAds
 import com.google.android.gms.ads.RequestConfiguration
+import com.google.android.ump.ConsentInformation
 import com.google.android.ump.ConsentRequestParameters
 import com.google.android.ump.UserMessagingPlatform
 import java.util.Locale
@@ -35,6 +37,7 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
     private lateinit var web: WebView
     private lateinit var root: LinearLayout
     private var annonce: AdView? = null
+    private var privatlivKnap: TextView? = null
     private var hjem = true
     private var annoncerStartet = false
     private var tts: TextToSpeech? = null
@@ -146,13 +149,43 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
             params,
             {
                 UserMessagingPlatform.loadAndShowConsentFormIfRequired(this) {
+                    if (info.getPrivacyOptionsRequirementStatus() == ConsentInformation.PrivacyOptionsRequirementStatus.REQUIRED) {
+                        runOnUiThread { visPrivatlivsindstillinger() }
+                    }
                     if (info.canRequestAds()) startAnnoncer()
                 }
             },
             {
+                if (info.getPrivacyOptionsRequirementStatus() == ConsentInformation.PrivacyOptionsRequirementStatus.REQUIRED) {
+                    runOnUiThread { visPrivatlivsindstillinger() }
+                }
                 if (info.canRequestAds()) startAnnoncer()
             }
         )
+    }
+
+    /* I EØS/UK/Schweiz skal brugeren kunne ændre eller trække sit samtykke tilbage.
+       Den lille tekstknap vises kun på forsiden og kun, når UMP kræver det. */
+    private fun visPrivatlivsindstillinger() {
+        if (privatlivKnap != null || isFinishing || isDestroyed) return
+        val dansk = Locale.getDefault().language == "da"
+        val knap = TextView(this).apply {
+            text = if (dansk) "Annonceindstillinger" else "Ad settings"
+            textSize = 12f
+            setTextColor(0xFFB9B4D6.toInt())
+            gravity = Gravity.CENTER
+            setPadding(16, 6, 16, 10)
+            setOnClickListener {
+                UserMessagingPlatform.showPrivacyOptionsForm(this@MainActivity) { _ -> }
+            }
+        }
+        val lp = LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT,
+            LinearLayout.LayoutParams.WRAP_CONTENT
+        )
+        root.addView(knap, lp)
+        privatlivKnap = knap
+        opdaterAnnonce()
     }
 
     private fun startAnnoncer() {
@@ -186,7 +219,9 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
     }
 
     private fun opdaterAnnonce() {
-        annonce?.visibility = if (hjem) View.VISIBLE else View.GONE
+        val synlig = if (hjem) View.VISIBLE else View.GONE
+        annonce?.visibility = synlig
+        privatlivKnap?.visibility = synlig
     }
 
     @JavascriptInterface
