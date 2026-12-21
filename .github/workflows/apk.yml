@@ -105,10 +105,24 @@ jobs:
           latest_sha=$(printf '%s' "$latest_body" | grep -o 'android-sha: [0-9a-f]*' | cut -d' ' -f2 || true)
           echo "seneste=$latest_tag spil=$latest_spil sha=$latest_sha"
 
-          if [ "$TVING" != "true" ] && [ "$latest_spil" = "$spil" ] && [ "$latest_sha" = "$sha" ]; then
-            echo "byg=nej" >> "$GITHUB_OUTPUT"
-            echo "Ingen ændringer siden $latest_tag – springer over"
-            exit 0
+          # Genbyg kun, når spillet har en ny version, eller når appens kode,
+          # asset-synkronisering eller build-filer er ændret siden seneste release.
+          # Dokumentationsændringer (README, CHANGELOG, docs, fastlane) må ikke
+          # udløse nye versionsnumre.
+          if [ "$TVING" != "true" ] && [ "$latest_spil" = "$spil" ]; then
+            relevant=ja
+            if [ "$latest_sha" = "$sha" ]; then
+              relevant=nej
+            elif changed=$(gh api "repos/allanpersson/hyggespil-android/compare/$latest_sha...$sha" --jq '.files[].filename' 2>/dev/null); then
+              if ! printf '%s\n' "$changed" | grep -q -E '^(app/|tools/|build\.gradle\.kts|settings\.gradle\.kts|gradle\.properties)'; then
+                relevant=nej
+              fi
+            fi
+            if [ "$relevant" = "nej" ]; then
+              echo "byg=nej" >> "$GITHUB_OUTPUT"
+              echo "Kun dokumentationsændringer siden $latest_tag – springer over"
+              exit 0
+            fi
           fi
 
           if [ -n "$latest_tag" ] && [ "$(base3 "$latest_tag")" = "$spil" ]; then

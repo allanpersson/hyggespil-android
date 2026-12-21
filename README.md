@@ -23,9 +23,12 @@ Appen er oprettet i Google Play Console som den gratis app **Hygge Games**:
 - **Privatlivspolitik:** https://allanpersson.github.io/hyggespil/privacy.html (dansk: `privacy-da.html`)
 - **Status:** Lukket test (Closed testing – Alpha) med 0.2.174.7 og 178 lande/regioner. Produktion
   kræver, at testsporet har mindst **12 tilmeldte testere i 14 dage**. Appen er også listet på
-  https://12apptesters.eu/app.php?id=81 (testerne skal melde sig ind i Google-gruppen
-  https://groups.google.com/g/hygge-games-testere og derefter tilmelde sig via
-  https://play.google.com/apps/testing/dk.allanpersson.hyggespil).
+  gratis tester-boards: https://12apptesters.eu/app.php?id=81,
+  https://indiedevtest.com/apps/cmxxjljg900g801pb2fln1yb8-hygge-games,
+  https://www.androidtester.io/board/hygge-games-free-danish-party-game-quiz-riddles-word-games-needs-p668
+  og https://twelvetesters.com/apps/cmxxk51xy10bqn12sfv5xkc29. Testerne skal melde sig ind i
+  Google-gruppen https://groups.google.com/g/hygge-games-testere og derefter tilmelde sig via
+  https://play.google.com/apps/testing/dk.allanpersson.hyggespil.
 
 Play-udgaven indeholder **slet ikke voksenafsnittet eller 🔞-kategorien**. Ved bygningen renser
 `tools/synk_spil.py` spillets filer, før de lægges i APK/AAB:

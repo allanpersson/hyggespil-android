@@ -23,20 +23,43 @@ ansøges om produktion.
 - Spor: **Closed testing – Alpha** (`tracks/4698815585199844341`)
 - Lande/regioner: alle 178
 - Feedbackkanal: https://github.com/allanpersson/hyggespil/issues
-- Release: **0.2.174.7** (versionCode `37407`) med 🔞-kategorien helt fjernet; senest uploadede
-  release før den var 0.2.174.4 (versionCode `37404`). 0.2.174.5 og 0.2.174.6 var automatiske
-  mellembyg efter dokumentationsændringer og blev ikke uploadet til Play.
+- Release: **0.2.174.7** (versionCode `37407`) med 🔞-kategorien helt fjernet er uploadet og sendt
+  til gennemgang 21. december 2026; senest uploadede release før den var 0.2.174.4 (versionCode
+  `37404`). 0.2.174.5 og 0.2.174.6 var automatiske mellembyg efter dokumentationsændringer og blev
+  ikke uploadet til Play. Ændringen «Add 1 Google Group: twelvetesters--closed-testing@googlegroups.com»
+  blev sendt sammen med releasen, så begge dele gennemgås samlet.
 - Testere: e-mail-listen **Hygge Games testere** har 1 bruger (`allanpersson81@gmail.com`).
   Derudover er Google-gruppen **Hygge Games testere** (`hygge-games-testere@googlegroups.com`,
   https://groups.google.com/g/hygge-games-testere) oprettet med «Alle kan deltage» og valgt som
-  testerliste (Google Groups) i Play Console. Testerne skal være medlem af gruppen og derefter
-  tilmelde sig via opt-in-linket:
-  https://play.google.com/apps/testing/dk.allanpersson.hyggespil
-- Annonce på **12apptesters.eu**: https://12apptesters.eu/app.php?id=81 (offentlig side) og
+  testerliste (Google Groups) i Play Console. Status 21. december 2026: **3 medlemmer** (ejer,
+  Timo og endnu et medlem tilmeldt 20. december). Testerne skal være medlem af gruppen og derefter
+  tilmelde sig via opt-in-linket: https://play.google.com/apps/testing/dk.allanpersson.hyggespil
+
+### Testerkanaler (gratis)
+
+- **12apptesters.eu**: https://12apptesters.eu/app.php?id=81 (offentlig side) og
   https://12apptesters.eu/listing.php?id=81 (administration). Oprettet 19. december 2026; status
   21. december 2026: **1 af 12 testere** (Timo tilmeldt 19. december 2026, dag 14 er 2. januar 2027).
   Testere skal være medlem af Google-gruppen, tilmelde sig testen, installere appen og uploade et
   skærmbillede; udvikleren bekræfter skærmbilledet i «My area» på 12apptesters.
+- **IndieDevTest**: https://indiedevtest.com/apps/cmxxjljg900g801pb2fln1yb8-hygge-games (oprettet
+  21. december 2026 med logo og fem skærmbilleder). Gratis gensidig testning: første gennemførte test
+  af en anden apps app giver 4 point, nok til 2 testere; derefter 2 point pr. test. Indtil der er 2
+  point, står listen som «Open for testing», men er skjult fra Browse; del derfor gerne det direkte
+  link.
+- **AndroidTester.io**: https://www.androidtester.io/board/hygge-games-free-danish-party-game-quiz-riddles-word-games-needs-p668
+  (gratis Board-post publiceret 21. december 2026 med egen Google Group som adgang). Ingen credits
+  eller betaling nødvendig for selve posten.
+- **Twelve Testers**: https://twelvetesters.com/apps/cmxxk51xy10bqn12sfv5xkc29 (oprettet 21.
+  december 2026; 0/20 testere). Kræver gensidig testning og at gruppen
+  `twelvetesters--closed-testing@googlegroups.com` er tilføjet til closed-testing-sporet i Play
+  Console; ændringen er sendt til gennemgang sammen med 0.2.174.7. Allan er også meldt ind i deres
+  Google Group.
+- **Kræver Android-app/credits (ikke oprettet)**: Testers Community (gratis community-app, tjen
+  credits ved at teste andres apps), Closed Test Pro (companion-app, test 12 apps for 60 credits),
+  Get12Testers (test 3 apps = 60 credits), TestHiveClub (200 point), AndroidTesters.today (gratis
+  bord, men kræver verificeringskode sendt til gruppeejeradressen; koden kom ikke frem 21. december).
+  Reddit r/AndroidTesterBoard har en ugentlig «Weekly swap thread», som kræver en Reddit-konto.
 
 ## Erklæringer og butiksside (udfyldt)
 
