@@ -10,7 +10,7 @@ så den kan spilles uden forbindelse til Home Assistant.
 Rettelser, der kun vedrører Android-appen, får et fjerde tal (`0.2.174.3`). CI tjekker jævnligt, om
 der er en ny spilversion, den skal bygge.
 
-**Seneste version:** `0.2.174.4` (versionCode `37404`).
+**Seneste version:** `0.2.174.7` (versionCode `37407`).
 
 ## Google Play
 
@@ -21,13 +21,25 @@ Appen er oprettet i Google Play Console som den gratis app **Hygge Games**:
 - **Kategori:** Spil › Trivia
 - **Butiksside:** engelsk (standard) og dansk i `fastlane/metadata/android/`
 - **Privatlivspolitik:** https://allanpersson.github.io/hyggespil/privacy.html (dansk: `privacy-da.html`)
-- **Status:** Lukket test (Closed testing – Alpha) med 0.2.174.4 og 178 lande/regioner er sendt til
-  gennemgang. Produktion kræver, at testsporet har mindst **12 tilmeldte testere i 14 dage**.
+- **Status:** Lukket test (Closed testing – Alpha) med 0.2.174.7 og 178 lande/regioner. Produktion
+  kræver, at testsporet har mindst **12 tilmeldte testere i 14 dage**. Appen er også listet på
+  https://12apptesters.eu/app.php?id=81 (testerne skal melde sig ind i Google-gruppen
+  https://groups.google.com/g/hygge-games-testere og derefter tilmelde sig via
+  https://play.google.com/apps/testing/dk.allanpersson.hyggespil).
 
-Play-udgaven indeholder **ikke voksenafsnittet (🔞)**. Det er slået fra med flaget `udenVoksen` i
-`hs-app.js`, og filerne med voksentekster (`p8.js`, `p9.js`, `q9.js`, `qa.js`) erstattes af tomme
-stumper under bygningen. Home Assistant-udgaven har fortsat voksenafsnittet, låst bag aldersbekræftelse
-og en kode, brugeren selv vælger.
+Play-udgaven indeholder **slet ikke voksenafsnittet eller 🔞-kategorien**. Ved bygningen renser
+`tools/synk_spil.py` spillets filer, før de lægges i APK/AAB:
+
+- `p8.js` og `p9.js` erstattes af tomme filer.
+- `q9.js` og `qa.js` beholder kun generelle rettelser (lovtekster, køn i Spillere-dialogen og
+  stavefejl); voksenpuljerne og «Grænseløs»-spillet fjernes.
+- Voksenpakken `A("xh", …)` fjernes fra `ex_daily.js`.
+- Voksenkortene, aldersporten, kodefunktionerne, menupunktet «🔞 18+» og omtalen af voksenkoden
+  fjernes fra `ext.js`, `hs2.js`, `hs5.js`, `index.html`, `backup.js` og `hs-cfg.js`.
+
+Både `synk_spil.py` og CI-workflowene (`apk.yml`, `validering.yml`) stopper bygningen, hvis der
+stadig findes 🔞-tekster eller voksenpuljer i assets. Home Assistant-udgaven har fortsat
+voksenafsnittet, låst bag aldersbekræftelse og en kode, brugeren selv vælger.
 
 ### Annoncer
 
@@ -79,8 +91,8 @@ Assistants panel. App'en her er den **lokale** udgave til telefon og tablet.
 
 ```bash
 python tools/synk_spil.py ../hyggespil-hacs   # kopiér spillets filer ind i assets
-gradle assembleRelease -PversionName=0.2.174.4   # APK
-gradle bundleRelease -PversionName=0.2.174.4     # AAB til Play
+gradle assembleRelease -PversionName=0.2.174.7   # APK
+gradle bundleRelease -PversionName=0.2.174.7     # AAB til Play
 ```
 
 CI gør det samme automatisk (`.github/workflows/apk.yml`) og lægger begge filer på en release med

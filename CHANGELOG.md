@@ -1,5 +1,12 @@
 # Ændringslog – Hygge Games til Android
 
+## 0.2.174.7 (21. december 2026)
+
+- 🔞-kategorien er nu fjernet helt fra Play-udgaven – ikke blot slået fra: voksenpuljerne i `ex_daily.js`, `p8.js`, `p9.js`, `q9.js` og `qa.js`, voksenkortene og aldersporten i `ext.js`, menupunktet «🔞 18+» i `index.html` samt rester i `hs2.js`, `hs5.js`, `backup.js` og `hs-cfg.js` renses væk ved bygningen.
+- `tools/synk_spil.py` og CI-workflowene (`apk.yml`, `validering.yml`) kontrollerer, at ingen 🔞-tekster eller voksenpuljer findes i assets; bygningen stopper, hvis noget slipper igennem.
+- Generelle rettelser fra `q9.js` og `qa.js` (lovtekster, køn i Spillere-dialogen og stavefejl i mysterier) bevares i Play-udgaven.
+- Release 0.2.174.7 (versionCode `37407`) med 🔞-kategorien helt fjernet uploades til den lukkede test. (0.2.174.5 og 0.2.174.6 var automatiske mellembyg uden nye Play-ændringer.)
+
 ## 0.2.174.4 (19. december 2026)
 
 - Tilføjet «Annonceindstillinger»/«Ad settings»-link på forsiden, når Google UMP kræver det, så samtykket kan ændres eller trækkes tilbage. Linket skjules under spil ligesom banneret.

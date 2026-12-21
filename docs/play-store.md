@@ -1,6 +1,6 @@
 # Google Play – Hygge Games
 
-Status pr. 19. december 2026.
+Status pr. 21. december 2026.
 
 ## App og konto
 
@@ -23,17 +23,20 @@ ansøges om produktion.
 - Spor: **Closed testing – Alpha** (`tracks/4698815585199844341`)
 - Lande/regioner: alle 178
 - Feedbackkanal: https://github.com/allanpersson/hyggespil/issues
-- Release: **0.2.174.4** (versionCode `37404`), sendt til gennemgang sammen med butiksside og
-  app-content-erklæringer
+- Release: **0.2.174.7** (versionCode `37407`) med 🔞-kategorien helt fjernet; senest uploadede
+  release før den var 0.2.174.4 (versionCode `37404`). 0.2.174.5 og 0.2.174.6 var automatiske
+  mellembyg efter dokumentationsændringer og blev ikke uploadet til Play.
 - Testere: e-mail-listen **Hygge Games testere** har 1 bruger (`allanpersson81@gmail.com`).
   Derudover er Google-gruppen **Hygge Games testere** (`hygge-games-testere@googlegroups.com`,
-  https://groups.google.com/g/hygge-games-testere) oprettet med «Alle kan deltage» og tilføjet som
-  testerliste i Play Console; ændringen er sendt til Googles gennemgang. Testerne skal være medlem
-  af gruppen og derefter tilmelde sig via opt-in-linket:
+  https://groups.google.com/g/hygge-games-testere) oprettet med «Alle kan deltage» og valgt som
+  testerliste (Google Groups) i Play Console. Testerne skal være medlem af gruppen og derefter
+  tilmelde sig via opt-in-linket:
   https://play.google.com/apps/testing/dk.allanpersson.hyggespil
-- Annonce på **12apptesters.eu**: https://12apptesters.eu/app.php?id=78 (oprettet 19. december
-  2026). Testere skal være medlem af Google-gruppen, tilmelde sig testen, installere appen og uploade
-  et skærmbillede; udvikleren bekræfter skærmbilledet i «My area» på 12apptesters.
+- Annonce på **12apptesters.eu**: https://12apptesters.eu/app.php?id=81 (offentlig side) og
+  https://12apptesters.eu/listing.php?id=81 (administration). Oprettet 19. december 2026; status
+  21. december 2026: **1 af 12 testere** (Timo tilmeldt 19. december 2026, dag 14 er 2. januar 2027).
+  Testere skal være medlem af Google-gruppen, tilmelde sig testen, installere appen og uploade et
+  skærmbillede; udvikleren bekræfter skærmbilledet i «My area» på 12apptesters.
 
 ## Erklæringer og butiksside (udfyldt)
 
@@ -50,8 +53,8 @@ ansøges om produktion.
 - **Målgruppe:** 13-15, 16-17, 18+ (13+ og ældre)
 - **Loginoplysninger:** ingen dele er begrænset af login (alt indhold kan tilgås uden konto)
 - **Offentlige myndigheder, finansielle funktioner og sundhed:** Nej / ingen
-- **Indhold:** voksenafsnittet (🔞) er ikke med i Play-bygget; kun Home Assistant-udgaven har det
-  (låst bag aldersbekræftelse og kode).
+- **Indhold:** voksenafsnittet og hele 🔞-kategorien er helt fjernet fra Play-bygget; kun Home
+  Assistant-udgaven har voksenafsnittet (låst bag aldersbekræftelse og kode).
 
 ## Annoncer (AdMob)
 
@@ -72,17 +75,20 @@ ansøges om produktion.
 gh workflow run "Android APK" -R allanpersson/hyggespil-android -f tving=true
 ```
 
-Workflowet kopierer spillet fra `allanpersson/hyggespil`, erstatter voksenfilerne med tomme
-stumper, indlæser AdMob-id'er fra secrets, bygger APK + AAB og lægger dem på GitHub-releases.
-Næste Android-rettelse får `0.2.174.5`; en ny spilversion får spillets versionsnummer.
+Workflowet kopierer spillet fra `allanpersson/hyggespil`, renser alle spor af voksenafsnittet
+(`p8.js`/`p9.js` erstattes af tomme filer, `ex_daily.js`, `ext.js`, `hs2.js`, `hs5.js`,
+`index.html`, `backup.js` og `hs-cfg.js` renses, og rester af `q9.js`/`qa.js` beholdes kun som
+generelle rettelser), indlæser AdMob-id'er fra secrets, bygger APK + AAB og lægger dem på
+GitHub-releases. Både `tools/synk_spil.py` og en CI-kontrol stopper bygningen, hvis der findes
+🔞-tekster eller voksenpuljer i assets.
 
 Play-materialet ligger i `fastlane/metadata/android/en-US` og `da-DK` (tekster, ikon, feature-graphic
 og seks skærmbilleder i 1080×1920).
 
 ## Næste skridt
 
-1. Afvent gennemgangen af 0.2.174.3 (typisk under 7 dage).
-2. Opret testerlisten med 12 testere og del tilmeldingslinket; kør lukket test i 14 dage.
+1. Få mindst 12 testere tilmeldt via Google-gruppen og 12apptesters (eller andre gratis testerkanaler), og sørg for at de er aktive i 14 sammenhængende dage.
+2. Upload 0.2.174.7 (uden 🔞-kategorien) til den lukkede test og afvent gennemgang.
 3. Link AdMob-appen til butikssiden og få AdMobs app-gennemgang.
 4. Ansøg om produktion i Play Console, når 12 testere har været tilmeldt i 14 dage.
 5. Efter produktion: overvåg anmeldelser, nedbrud og indtjening i Play Console og AdMob.

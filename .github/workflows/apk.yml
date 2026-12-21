@@ -59,6 +59,18 @@ jobs:
       - name: Kopiér spillet ind i appen
         run: python tools/synk_spil.py game
 
+      - name: Play-udgaven uden voksenafsnit
+        run: |
+          if grep -R -n -E '🔞|mixxxx|hsVoksen|hs_xlock|XVOKSEN|UDEN_VOKSEN|Grænseløs|Intime spørgsmål|Kun for voksne' app/src/main/assets/www; then
+            echo "FEJL: voksenindhold fundet i Play-udgaven"
+            exit 1
+          fi
+          if grep -R -n -E "PACK\('(xr|xs|xh|xq|xn)'|A\(\"xh\"" app/src/main/assets/www; then
+            echo "FEJL: voksenpulje fundet i Play-udgaven"
+            exit 1
+          fi
+          echo "Play-udgaven indeholder ingen voksenpuljer eller 🔞-tekster"
+
       - name: Tjek at spillets filer er komplette
         run: |
           test -f app/src/main/assets/www/hs.html
