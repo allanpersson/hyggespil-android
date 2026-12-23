@@ -10,7 +10,7 @@ så den kan spilles uden forbindelse til Home Assistant.
 Rettelser, der kun vedrører Android-appen, får et fjerde tal (`0.2.174.3`). CI tjekker jævnligt, om
 der er en ny spilversion, den skal bygge.
 
-**Seneste version:** `0.2.174.7` (versionCode `37407`).
+**Seneste version:** `0.2.174.8` (versionCode `37408`).
 
 ## Google Play
 
@@ -21,7 +21,7 @@ Appen er oprettet i Google Play Console som den gratis app **Hygge Games**:
 - **Kategori:** Spil › Trivia
 - **Butiksside:** engelsk (standard) og dansk i `fastlane/metadata/android/`
 - **Privatlivspolitik:** https://allanpersson.github.io/hyggespil/privacy.html (dansk: `privacy-da.html`)
-- **Status:** Lukket test (Closed testing – Alpha) med 0.2.174.7 og 178 lande/regioner. Produktion
+- **Status:** Lukket test (Closed testing – Alpha) med 0.2.174.8 og 178 lande/regioner. Produktion
   kræver, at testsporet har mindst **12 tilmeldte testere i 14 dage**. Appen er også listet på
   gratis tester-boards: https://12apptesters.eu/app.php?id=81,
   https://indiedevtest.com/apps/cmxxjljg900g801pb2fln1yb8-hygge-games,
@@ -43,6 +43,21 @@ Play-udgaven indeholder **slet ikke voksenafsnittet eller 🔞-kategorien**. Ved
 Både `synk_spil.py` og CI-workflowene (`apk.yml`, `validering.yml`) stopper bygningen, hvis der
 stadig findes 🔞-tekster eller voksenpuljer i assets. Home Assistant-udgaven har fortsat
 voksenafsnittet, låst bag aldersbekræftelse og en kode, brugeren selv vælger.
+
+### Automatiske check-ins i den lukkede test (TwelveTesters SDK)
+
+Closed-testing-builds indeholder **TwelveTesters Android SDK 0.6.1** fra JitPack
+(`com.github.twelvetesters:twelvetesters-android-sdk:0.6.1`). Det initialiseres i
+`HyggespilApplication.kt` med den offentlige app-nøgle fra Twelve Testers. Testere kan linke appen
+med en engangskode og derefter få automatiske daglige check-ins efter 15 sekunders brug af appen;
+screenshot-check-ins virker fortsat som alternativ. SDK'et bruger kun appens eksisterende
+`INTERNET`-tilladelse og tager ikke skærmbilleder eller overvåger andre apps.
+
+SDK'et er **kun til closed testing** og skal fjernes før produktion: afhængigheden i
+`app/build.gradle.kts`, JitPack-linjen i `settings.gradle.kts`, `HyggespilApplication.kt` og
+`android:name` i `AndroidManifest.xml`. Data safety i Play Console og privatlivspolitikken oplyser om
+SDK'ets dataindsamling (App activity › App interactions, App info and performance › Diagnostics og
+Device or other IDs, formål App functionality).
 
 ### Annoncer
 
@@ -86,6 +101,7 @@ Hver release bygger både APK og AAB. AAB'en bruges til Google Play.
 - Hardware- og gestus-tilbage går tilbage i appen, før appen lukkes
 - Alt indhold ombrydes inden for skærmens bredde; musik kan altid slås fra
 - Samtykkedialog til annoncer i EØS/UK/Schweiz via Google UMP samt et lille «Annonceindstillinger»-link på forsiden, så samtykket kan ændres
+- Automatiske daglige check-ins i den lukkede test via TwelveTesters SDK (engangskode og 15 sekunders brug pr. dag; fjernes før produktion)
 
 Home Assistant-funktioner (lys-automation, fælles rum, sensor) kræver, at spillet kører i Home
 Assistants panel. App'en her er den **lokale** udgave til telefon og tablet.
@@ -94,8 +110,8 @@ Assistants panel. App'en her er den **lokale** udgave til telefon og tablet.
 
 ```bash
 python tools/synk_spil.py ../hyggespil-hacs   # kopiér spillets filer ind i assets
-gradle assembleRelease -PversionName=0.2.174.7   # APK
-gradle bundleRelease -PversionName=0.2.174.7     # AAB til Play
+gradle assembleRelease -PversionName=0.2.174.8   # APK
+gradle bundleRelease -PversionName=0.2.174.8     # AAB til Play
 ```
 
 CI gør det samme automatisk (`.github/workflows/apk.yml`) og lægger begge filer på en release med

@@ -10,6 +10,8 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
+        // TwelveTesters SDK (kun til closed testing) publiceres på JitPack.
+        maven { url = uri("https://jitpack.io") }
     }
 }
 

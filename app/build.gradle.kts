@@ -92,4 +92,6 @@ dependencies {
     implementation("androidx.webkit:webkit:1.12.1")
     implementation("com.google.android.gms:play-services-ads:25.6.0")
     implementation("com.google.android.ump:user-messaging-platform:4.0.0")
+    // TwelveTesters SDK: kun til closed testing. Fjernes igen før produktion.
+    implementation("com.github.twelvetesters:twelvetesters-android-sdk:0.6.1")
 }

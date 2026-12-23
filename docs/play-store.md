@@ -23,11 +23,11 @@ ansøges om produktion.
 - Spor: **Closed testing – Alpha** (`tracks/4698815585199844341`)
 - Lande/regioner: alle 178
 - Feedbackkanal: https://github.com/allanpersson/hyggespil/issues
-- Release: **0.2.174.7** (versionCode `37407`) med 🔞-kategorien helt fjernet er uploadet og sendt
-  til gennemgang 21. december 2026; senest uploadede release før den var 0.2.174.4 (versionCode
-  `37404`). 0.2.174.5 og 0.2.174.6 var automatiske mellembyg efter dokumentationsændringer og blev
-  ikke uploadet til Play. Ændringen «Add 1 Google Group: twelvetesters--closed-testing@googlegroups.com»
-  blev sendt sammen med releasen, så begge dele gennemgås samlet.
+- Release: **0.2.174.8** (versionCode `37408`) med TwelveTesters SDK uploades til den lukkede test
+  23. december 2026. Forrige release var **0.2.174.7** (versionCode `37407`) med 🔞-kategorien helt
+  fjernet, sendt til gennemgang 21. december 2026 sammen med tilføjelsen af Google-gruppen
+  `twelvetesters--closed-testing@googlegroups.com`; 0.2.174.5 og 0.2.174.6 var automatiske
+  mellembyg efter dokumentationsændringer og blev ikke uploadet til Play.
 - Testere: e-mail-listen **Hygge Games testere** har 1 bruger (`allanpersson81@gmail.com`).
   Derudover er Google-gruppen **Hygge Games testere** (`hygge-games-testere@googlegroups.com`,
   https://groups.google.com/g/hygge-games-testere) oprettet med «Alle kan deltage» og valgt som
@@ -54,19 +54,21 @@ ansøges om produktion.
   december 2026). Kræver gensidig testning og at gruppen
   `twelvetesters--closed-testing@googlegroups.com` er tilføjet til closed-testing-sporet i Play
   Console; ændringen er sendt til gennemgang sammen med 0.2.174.7. Allan er også meldt ind i deres
-  Google Group. Status 23. december 2026: **3 aktive testere** på Hygge Games (LucidBlur, MurtApps
-  og Marketpro) og **3 gensidige sessioner**, hvor Allan tester Marketpros, MurtApps’ og LucidBlurs
-  apps; dagens check-ins var klaret.
-- **TwelveTesters Android SDK**: SDK v0.6.1 (MIT, kun `INTERNET`-tilladelse) måler 15 sekunders
-  forgrundstid pr. dag og kan erstatte testernes daglige screenshot-check-ins for den app, der har
-  SDK’et indbygget. SDK’et er dog **«Coming Soon»** og kræver ventelisteadgang. Hygge Games er
-  tilmeldt ventelisten 23. december 2026 (Kotlin) med ønske om automatiske check-ins både for
-  testere af Hygge Games og – hvis muligt – når Allan tester partner-apps. Når adgangen åbnes, skal
-  appKey hentes under **Connect the SDK**, SDK’et bygges ind i et nyt closed-testing-build (og
-  fjernes igen før produktion), og Data safety + privatlivspolitik opdateres med App activity › App
-  interactions, App info and performance › Diagnostics og Device or other IDs (formål App
-  functionality). Indtil da er daglige screenshot-check-ins stadig påkrævet for partner-apps uden
-  SDK’et; der findes ingen tester-side-automatik, og falske check-ins er i strid med reglerne.
+  Google Group. Status 23. december 2026: **5 aktive testere** på Hygge Games (bl.a. LucidBlur,
+  MurtApps og Marketpro), **2 check-ins i dag** og **0 med SDK-link**; Allan tester fortsat
+  partner-apps i gensidige sessioner. Daglige screenshot-check-ins er stadig påkrævet for
+  partner-apps uden SDK’et; der findes ingen tester-side-automatik, og falske check-ins er i strid
+  med reglerne.
+- **TwelveTesters Android SDK**: godkendt og aktiveret 23. december 2026. SDK v0.6.1 (MIT, kun
+  `INTERNET`-tilladelse) måler 15 sekunders forgrundstid pr. dag og erstatter testernes daglige
+  screenshot-check-ins for den app, der har SDK’et indbygget. App-nøglen er oprettet under
+  **Connect the SDK** og indbygget i `HyggespilApplication.kt` i release **0.2.174.8** sammen med
+  JitPack-repository og dependency i Gradle. Når 0.2.174.8 er godkendt i Play Console, skal den
+  installeres og åbnes én gang på en rigtig telefon; derefter kan **Turn on SDK check-ins for
+  testers** slås til på Twelve Testers-siden. Data safety og privatlivspolitik (engelsk, dansk og
+  `PRIVACY.md`) er opdateret med App activity › App interactions, App info and performance ›
+  Diagnostics og Device or other IDs (formål App functionality). SDK’et skal fjernes igen før en
+  produktionsudgivelse.
 - **Kræver Android-app/credits (ikke oprettet)**: Testers Community (gratis community-app, tjen
   credits ved at teste andres apps), Closed Test Pro (companion-app, test 12 apps for 60 credits),
   Get12Testers (test 3 apps = 60 credits), TestHiveClub (200 point), AndroidTesters.today (gratis
@@ -80,9 +82,11 @@ ansøges om produktion.
   svindelforebyggelse. Tilladelsen `com.google.android.gms.permission.AD_ID` er i manifestet.
 - **Datasikkerhed:** Indsamles/deles: omtrentlig placering, appinteraktioner, crash logs,
   diagnostik samt enheds-id'er. Krypteret under overførsel. Ingen kontooprettelse.
-  Formål: annoncering/marketing, analyse, svindelforebyggelse og sikkerhed. Ikke behandlet
-  kortvarigt. Data slettes ikke automatisk efter 90 dage via en særlig slettefunktion; brugeren
-  sletter lokale spildata ved at rydde appens data eller afinstallere.
+  Formål: annoncering/marketing, analyse, svindelforebyggelse og sikkerhed. Med TwelveTesters
+  SDK'et i closed-testing-builds indsamles desuden App activity › App interactions, App info and
+  performance › Diagnostics og Device or other IDs (ikke delt, ikke behandlet kortvarigt, påkrævet)
+  til formålet **App functionality**. Data slettes ikke automatisk efter 90 dage via en særlig
+  slettefunktion; brugeren sletter lokale spildata ved at rydde appens data eller afinstallere.
 - **Indholdsklassificering (IARC):** spørgeskemaet udfyldt ud fra Play-udgaven uden voksenafsnit.
   ESRB Teen, PEGI 12, USK 12, ACB Uegnet for børn (genereret af IARC).
 - **Målgruppe:** 13-15, 16-17, 18+ (13+ og ældre)
@@ -122,8 +126,9 @@ og seks skærmbilleder i 1080×1920).
 
 ## Næste skridt
 
-1. Få mindst 12 testere tilmeldt via Google-gruppen og 12apptesters (eller andre gratis testerkanaler), og sørg for at de er aktive i 14 sammenhængende dage.
-2. Upload 0.2.174.7 (uden 🔞-kategorien) til den lukkede test og afvent gennemgang.
-3. Link AdMob-appen til butikssiden og få AdMobs app-gennemgang.
-4. Ansøg om produktion i Play Console, når 12 testere har været tilmeldt i 14 dage.
-5. Efter produktion: overvåg anmeldelser, nedbrud og indtjening i Play Console og AdMob.
+1. Få mindst 12 testere tilmeldt via Google-gruppen og testerkanalerne, og sørg for at de er aktive i 14 sammenhængende dage.
+2. Upload 0.2.174.8 (med TwelveTesters SDK) til den lukkede test og afvent gennemgang.
+3. Når 0.2.174.8 er godkendt: installer og åbn den én gang på en rigtig telefon, og slå «Turn on SDK check-ins for testers» til i Twelve Testers.
+4. Link AdMob-appen til butikssiden og få AdMobs app-gennemgang.
+5. Ansøg om produktion i Play Console, når 12 testere har været tilmeldt i 14 dage. **Fjern TwelveTesters SDK’et før produktionsudgivelsen.**
+6. Efter produktion: overvåg anmeldelser, nedbrud og indtjening i Play Console og AdMob.
