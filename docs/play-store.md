@@ -55,18 +55,18 @@ ansøges om produktion.
   december 2026). Kræver gensidig testning og at gruppen
   `twelvetesters--closed-testing@googlegroups.com` er tilføjet til closed-testing-sporet i Play
   Console; ændringen er sendt til gennemgang sammen med 0.2.174.7. Allan er også meldt ind i deres
-  Google Group. Status 23. december 2026: **5 aktive testere** på Hygge Games (bl.a. LucidBlur,
-  MurtApps og Marketpro), **2 check-ins i dag** og **0 med SDK-link**; Allan tester fortsat
-  partner-apps i gensidige sessioner. Daglige screenshot-check-ins er stadig påkrævet for
-  partner-apps uden SDK’et; der findes ingen tester-side-automatik, og falske check-ins er i strid
-  med reglerne.
+  Google Group. Status 23. december 2026: **5 aktive testere** på Hygge Games, **2 check-ins i dag**
+  og **3 testere uden installation endnu** (Design Agency LLC, LucidBlur og MurtApps har fået en
+  påmindelse via Twelve Testers); Allan tester fortsat partner-apps i gensidige sessioner. Daglige
+  screenshot-check-ins er stadig påkrævet for partner-apps uden SDK’et; der findes ingen
+  tester-side-automatik, og falske check-ins er i strid med reglerne.
 - **TwelveTesters Android SDK**: godkendt og aktiveret 23. december 2026. SDK v0.6.1 (MIT, kun
   `INTERNET`-tilladelse) måler 15 sekunders forgrundstid pr. dag og erstatter testernes daglige
   screenshot-check-ins for den app, der har SDK’et indbygget. App-nøglen er oprettet under
   **Connect the SDK** og indbygget i `HyggespilApplication.kt` i release **0.2.175.1** sammen med
-  JitPack-repository og dependency i Gradle. Når 0.2.175.1 er godkendt i Play Console, skal den
-  installeres og åbnes én gang på en rigtig telefon; derefter kan **Turn on SDK check-ins for
-  testers** slås til på Twelve Testers-siden. Data safety og privatlivspolitik (engelsk, dansk og
+  JitPack-repository og dependency i Gradle. 0.2.175.1 er verificeret fra Google Play på en rigtig
+  telefon (SDK v0.6.1, versionCode 37501), og **Turn on SDK check-ins for testers** er slået til på
+  Twelve Testers-siden 23. december 2026. Data safety og privatlivspolitik (engelsk, dansk og
   `PRIVACY.md`) er opdateret med App activity › App interactions, App info and performance ›
   Diagnostics og Device or other IDs (formål App functionality). SDK’et skal fjernes igen før en
   produktionsudgivelse.
@@ -127,8 +127,8 @@ og seks skærmbilleder i 1080×1920).
 
 ## Næste skridt
 
-1. Afvent Googles gennemgang af 0.2.175.1 og den opdaterede Data safety-erklæring.
-2. Når 0.2.175.1 er godkendt: installer og åbn den én gang på en rigtig telefon, og slå «Turn on SDK check-ins for testers» til i Twelve Testers.
+1. Følg op på de 3 testere, der har fået påmindelse om at installere 0.2.175.1, og få dem til at linke SDK’et med engangskoden.
+2. Følg Googles gennemgang af 0.2.175.1 og den opdaterede Data safety-erklæring.
 3. Få mindst 12 testere tilmeldt via Google-gruppen og testerkanalerne, og sørg for at de er aktive i 14 sammenhængende dage.
 4. Link AdMob-appen til butikssiden og få AdMobs app-gennemgang.
 5. Ansøg om produktion i Play Console, når 12 testere har været tilmeldt i 14 dage. **Fjern TwelveTesters SDK’et før produktionsudgivelsen.**
