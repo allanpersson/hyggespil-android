@@ -23,11 +23,12 @@ ansøges om produktion.
 - Spor: **Closed testing – Alpha** (`tracks/4698815585199844341`)
 - Lande/regioner: alle 178
 - Feedbackkanal: https://github.com/allanpersson/hyggespil/issues
-- Release: **0.2.174.8** (versionCode `37408`) med TwelveTesters SDK uploades til den lukkede test
-  23. december 2026. Forrige release var **0.2.174.7** (versionCode `37407`) med 🔞-kategorien helt
-  fjernet, sendt til gennemgang 21. december 2026 sammen med tilføjelsen af Google-gruppen
-  `twelvetesters--closed-testing@googlegroups.com`; 0.2.174.5 og 0.2.174.6 var automatiske
-  mellembyg efter dokumentationsændringer og blev ikke uploadet til Play.
+- Release: **0.2.175.1** (versionCode `37501`, spilversion `0.2.175`) med TwelveTesters SDK er
+  uploadet til den lukkede test og sendt til gennemgang 23. december 2026 sammen med den opdaterede
+  Data safety-erklæring. Forrige Play-release var **0.2.174.7** (versionCode `37407`) med
+  🔞-kategorien helt fjernet, godkendt og udgivet på sporet 21. december 2026 sammen med
+  Google-gruppen `twelvetesters--closed-testing@googlegroups.com`. 0.2.174.5, 0.2.174.6 og 0.2.175
+  var automatiske mellembyg og blev ikke uploadet til Play.
 - Testere: e-mail-listen **Hygge Games testere** har 1 bruger (`allanpersson81@gmail.com`).
   Derudover er Google-gruppen **Hygge Games testere** (`hygge-games-testere@googlegroups.com`,
   https://groups.google.com/g/hygge-games-testere) oprettet med «Alle kan deltage» og valgt som
@@ -62,8 +63,8 @@ ansøges om produktion.
 - **TwelveTesters Android SDK**: godkendt og aktiveret 23. december 2026. SDK v0.6.1 (MIT, kun
   `INTERNET`-tilladelse) måler 15 sekunders forgrundstid pr. dag og erstatter testernes daglige
   screenshot-check-ins for den app, der har SDK’et indbygget. App-nøglen er oprettet under
-  **Connect the SDK** og indbygget i `HyggespilApplication.kt` i release **0.2.174.8** sammen med
-  JitPack-repository og dependency i Gradle. Når 0.2.174.8 er godkendt i Play Console, skal den
+  **Connect the SDK** og indbygget i `HyggespilApplication.kt` i release **0.2.175.1** sammen med
+  JitPack-repository og dependency i Gradle. Når 0.2.175.1 er godkendt i Play Console, skal den
   installeres og åbnes én gang på en rigtig telefon; derefter kan **Turn on SDK check-ins for
   testers** slås til på Twelve Testers-siden. Data safety og privatlivspolitik (engelsk, dansk og
   `PRIVACY.md`) er opdateret med App activity › App interactions, App info and performance ›
@@ -126,9 +127,9 @@ og seks skærmbilleder i 1080×1920).
 
 ## Næste skridt
 
-1. Få mindst 12 testere tilmeldt via Google-gruppen og testerkanalerne, og sørg for at de er aktive i 14 sammenhængende dage.
-2. Upload 0.2.174.8 (med TwelveTesters SDK) til den lukkede test og afvent gennemgang.
-3. Når 0.2.174.8 er godkendt: installer og åbn den én gang på en rigtig telefon, og slå «Turn on SDK check-ins for testers» til i Twelve Testers.
+1. Afvent Googles gennemgang af 0.2.175.1 og den opdaterede Data safety-erklæring.
+2. Når 0.2.175.1 er godkendt: installer og åbn den én gang på en rigtig telefon, og slå «Turn on SDK check-ins for testers» til i Twelve Testers.
+3. Få mindst 12 testere tilmeldt via Google-gruppen og testerkanalerne, og sørg for at de er aktive i 14 sammenhængende dage.
 4. Link AdMob-appen til butikssiden og få AdMobs app-gennemgang.
 5. Ansøg om produktion i Play Console, når 12 testere har været tilmeldt i 14 dage. **Fjern TwelveTesters SDK’et før produktionsudgivelsen.**
 6. Efter produktion: overvåg anmeldelser, nedbrud og indtjening i Play Console og AdMob.

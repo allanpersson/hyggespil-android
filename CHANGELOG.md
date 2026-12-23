@@ -1,11 +1,11 @@
 # Ændringslog – Hygge Games til Android
 
-## 0.2.174.8 (23. december 2026)
+## 0.2.175.1 (23. december 2026)
 
 - TwelveTesters Android SDK 0.6.1 tilføjet til closed-testing-builds: `HyggespilApplication` initialiserer SDK'et med den offentlige app-nøgle, og JitPack/dependency er tilføjet. Testere kan linke appen med en engangskode og få automatiske daglige check-ins efter 15 sekunders brug; screenshot-check-ins virker fortsat.
 - SDK'et bruger kun `INTERNET`-tilladelsen og er kun til closed testing – det skal fjernes igen før produktion.
 - Privatlivspolitik (engelsk og dansk) og `PRIVACY.md` opdateret med SDK'ets dataindsamling; Data safety i Play Console opdateres med App activity › App interactions, App info and performance › Diagnostics og Device or other IDs (formål App functionality).
-- Release 0.2.174.8 (versionCode `37408`) uploades til den lukkede test.
+- Release 0.2.175.1 (versionCode `37501`, bygget på spilversion `0.2.175`) er uploadet til den lukkede test 23. december 2026 sammen med den opdaterede Data safety-erklæring og sendt til gennemgang.
 
 ## 0.2.174.7 (21. december 2026)
 
