@@ -1,6 +1,6 @@
 # Google Play – Hygge Games
 
-Status pr. 21. december 2026.
+Status pr. 23. december 2026.
 
 ## App og konto
 
@@ -51,10 +51,22 @@ ansøges om produktion.
   (gratis Board-post publiceret 21. december 2026 med egen Google Group som adgang). Ingen credits
   eller betaling nødvendig for selve posten.
 - **Twelve Testers**: https://twelvetesters.com/apps/cmxxk51xy10bqn12sfv5xkc29 (oprettet 21.
-  december 2026; 0/20 testere). Kræver gensidig testning og at gruppen
+  december 2026). Kræver gensidig testning og at gruppen
   `twelvetesters--closed-testing@googlegroups.com` er tilføjet til closed-testing-sporet i Play
   Console; ændringen er sendt til gennemgang sammen med 0.2.174.7. Allan er også meldt ind i deres
-  Google Group.
+  Google Group. Status 23. december 2026: **3 aktive testere** på Hygge Games (LucidBlur, MurtApps
+  og Marketpro) og **3 gensidige sessioner**, hvor Allan tester Marketpros, MurtApps’ og LucidBlurs
+  apps; dagens check-ins var klaret.
+- **TwelveTesters Android SDK**: SDK v0.6.1 (MIT, kun `INTERNET`-tilladelse) måler 15 sekunders
+  forgrundstid pr. dag og kan erstatte testernes daglige screenshot-check-ins for den app, der har
+  SDK’et indbygget. SDK’et er dog **«Coming Soon»** og kræver ventelisteadgang. Hygge Games er
+  tilmeldt ventelisten 23. december 2026 (Kotlin) med ønske om automatiske check-ins både for
+  testere af Hygge Games og – hvis muligt – når Allan tester partner-apps. Når adgangen åbnes, skal
+  appKey hentes under **Connect the SDK**, SDK’et bygges ind i et nyt closed-testing-build (og
+  fjernes igen før produktion), og Data safety + privatlivspolitik opdateres med App activity › App
+  interactions, App info and performance › Diagnostics og Device or other IDs (formål App
+  functionality). Indtil da er daglige screenshot-check-ins stadig påkrævet for partner-apps uden
+  SDK’et; der findes ingen tester-side-automatik, og falske check-ins er i strid med reglerne.
 - **Kræver Android-app/credits (ikke oprettet)**: Testers Community (gratis community-app, tjen
   credits ved at teste andres apps), Closed Test Pro (companion-app, test 12 apps for 60 credits),
   Get12Testers (test 3 apps = 60 credits), TestHiveClub (200 point), AndroidTesters.today (gratis
