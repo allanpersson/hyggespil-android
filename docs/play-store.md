@@ -24,7 +24,7 @@ ansøges om produktion.
 - Lande/regioner: alle 178
 - Feedbackkanal: https://github.com/allanpersson/hyggespil/issues
 - Release: **0.2.175.2** (versionCode `37502`, spilversion `0.2.175`) med TwelveTesters SDK 0.6.2
-  uploades til den lukkede test 24. december 2026. Forrige release var **0.2.175.1** (versionCode
+  er uploadet til den lukkede test og sendt til gennemgang 24. december 2026. Forrige release var **0.2.175.1** (versionCode
   `37501`) med SDK 0.6.1, som blev uploadet 23. december 2026 sammen med den opdaterede Data
   safety-erklæring og verificeret fra Google Play på en rigtig telefon. Før det var **0.2.174.7**
   (versionCode `37407`) med 🔞-kategorien helt fjernet, godkendt og udgivet på sporet 21. december
@@ -137,7 +137,7 @@ hygge og invitationen til familiehygge derhjemme og på farten.
 1. Følg Googles gennemgang af 0.2.175.2 (SDK 0.6.2). Når den er godkendt: installer og åbn den én gang på telefonen, så Twelve Testers registrerer SDK 0.6.2.
 2. Følg op på testerne, så de installerer den nye version og linker SDK’et med engangskoden.
 3. Få mindst 12 testere tilmeldt via Google-gruppen og testerkanalerne, og sørg for at de er aktive i 14 sammenhængende dage.
-4. Følg Twelve Testers’ SDK-side og GitHub-repoet for nye SDK-versioner (senest 0.6.2, 24. december 2026).
+4. Overvåg nye SDK-versioner: `overvaag.yml` tjekker nu dagligt GitHub-repoet `twelvetesters/twelvetesters-android-sdk` og fejler, hvis en nyere version end den i `app/build.gradle.kts` findes (senest 0.6.2, 24. december 2026).
 5. Link AdMob-appen til butikssiden og få AdMobs app-gennemgang.
 6. Ansøg om produktion i Play Console, når 12 testere har været tilmeldt i 14 dage. **Fjern TwelveTesters SDK’et før produktionsudgivelsen.**
 7. Efter produktion: overvåg anmeldelser, nedbrud og indtjening i Play Console og AdMob.

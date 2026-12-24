@@ -3,7 +3,8 @@
 ## 0.2.175.2 (24. december 2026)
 
 - TwelveTesters Android SDK opdateret fra 0.6.1 til **0.6.2**: henter en remote usage-sync-konfiguration fra `/api/sdk/v1/config` (cachet med ETag), som kun anvendes på usage-upload efter check-in; daglige check-ins på 15 sekunder er uændrede, og der faldes tilbage til indbyggede standarder, hvis konfigurationen ikke er tilgængelig. App-nøgle, API-adresse og initialisering er uændrede.
-- Release 0.2.175.2 (versionCode `37502`, bygget på spilversion `0.2.175`) uploades til den lukkede test.
+- Release 0.2.175.2 (versionCode `37502`, bygget på spilversion `0.2.175`) er uploadet til den lukkede test og sendt til gennemgang 24. december 2026.
+- Overvågningsworkflowet `overvaag.yml` tjekker nu dagligt GitHub for en nyere TwelveTesters SDK-version og fejler, hvis appen ikke bruger den nyeste.
 
 ## 0.2.175.1 (23. december 2026)
 
