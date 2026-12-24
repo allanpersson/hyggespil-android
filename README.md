@@ -15,7 +15,7 @@ så den kan spilles uden forbindelse til Home Assistant.
 Rettelser, der kun vedrører Android-appen, får et fjerde tal (`0.2.174.3`). CI tjekker jævnligt, om
 der er en ny spilversion, den skal bygge.
 
-**Seneste version:** `0.2.177` (versionCode `37700`).
+**Seneste version:** `0.2.178` (versionCode `37800`).
 
 ## Google Play
 
@@ -26,7 +26,7 @@ Appen er oprettet i Google Play Console som den gratis app **Hygge Games**:
 - **Kategori:** Spil › Trivia
 - **Butiksside:** engelsk (standard) og dansk i `fastlane/metadata/android/`
 - **Privatlivspolitik:** https://allanpersson.github.io/hyggespil/privacy.html (dansk: `privacy-da.html`)
-- **Status:** Lukket test (Closed testing – Alpha) med 0.2.177 og 178 lande/regioner. Produktion
+- **Status:** Lukket test (Closed testing – Alpha) med 0.2.178 og 178 lande/regioner. Produktion
   kræver, at testsporet har mindst **12 tilmeldte testere i 14 dage**. Appen er også listet på
   gratis tester-boards: https://12apptesters.eu/app.php?id=81,
   https://indiedevtest.com/apps/cmxxjljg900g801pb2fln1yb8-hygge-games,
@@ -115,8 +115,8 @@ Assistants panel. App'en her er den **lokale** udgave til telefon og tablet.
 
 ```bash
 python tools/synk_spil.py ../hyggespil-hacs   # kopiér spillets filer ind i assets
-gradle assembleRelease -PversionName=0.2.177   # APK
-gradle bundleRelease -PversionName=0.2.177     # AAB til Play
+gradle assembleRelease -PversionName=0.2.178   # APK
+gradle bundleRelease -PversionName=0.2.178     # AAB til Play
 ```
 
 CI gør det samme automatisk (`.github/workflows/apk.yml`) og lægger begge filer på en release med

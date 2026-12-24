@@ -1,5 +1,13 @@
 # Ændringslog – Hygge Games til Android
 
+## 0.2.178 (24. december 2026)
+
+- Ny første-gangs onboarding: vælg gruppe, spillere med valgfri alder samt læs-op- og lydindstillinger. Sprog kan vælges med det samme, og udkast bevares ved sprogskift.
+- Grupper: ny gruppe oprettes nu i en sikker visning med «Tilbage», så intet oprettes ved et uheld. Spillerne fra den nuværende gruppe er valgt på forvejen, og den nuværende gruppe kan slettes, hvis der er flere grupper.
+- Spillere: tydeligere spillervindue med «Spillere i gruppen», «Opret ny person» og «Kendte personer – tilføj til gruppen». Samme person kan være i flere grupper, og spørgsmålshistorikken deles på navnet.
+- Opdateret synkronisering til Android, så den nye onboarding også fjerner voksenafsnittet helt i Play-bygget.
+- Release 0.2.178 (versionCode `37800`, bygget på spilversion `0.2.178`) med TwelveTesters SDK 0.6.2 er bygget, verificeret og uploadet til den lukkede test og sendt til gennemgang 24. december 2026.
+
 ## 0.2.177 (24. december 2026)
 
 - Rettet talformat i gæt-spillene: både komma og punktum accepteres som decimal (fx 42,195 og 42.195), så 42.195 ikke længere tolkes som 42195 (toogfyrre tusind).
