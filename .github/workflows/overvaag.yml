@@ -42,9 +42,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Tjek om der findes en nyere TwelveTesters SDK-version
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           brugt=$(grep -o 'twelvetesters-android-sdk:[0-9][0-9.]*' app/build.gradle.kts | head -1 | cut -d: -f2)
-          nyeste=$(curl -sf https://api.github.com/repos/twelvetesters/twelvetesters-android-sdk/tags | python3 -c 'import json,sys,re; t=json.load(sys.stdin); v=[x["name"].lstrip("v") for x in t if re.match(r"^\d+\.\d+\.\d+$", x["name"].lstrip("v"))]; print(max(v, key=lambda s: tuple(map(int,s.split(".")))))')
+          nyeste=$(gh api repos/twelvetesters/twelvetesters-android-sdk/tags --jq '.[].name' | sed 's/^v//' | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -1)
           echo "SDK i appen: $brugt"
           echo "Nyeste SDK: $nyeste"
           if [ -z "$brugt" ] || [ -z "$nyeste" ]; then
