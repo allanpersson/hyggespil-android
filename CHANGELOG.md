@@ -6,6 +6,7 @@
 - SDK'et bruger kun `INTERNET`-tilladelsen og er kun til closed testing – det skal fjernes igen før produktion.
 - Privatlivspolitik (engelsk og dansk) og `PRIVACY.md` opdateret med SDK'ets dataindsamling; Data safety i Play Console opdateres med App activity › App interactions, App info and performance › Diagnostics og Device or other IDs (formål App functionality).
 - Release 0.2.175.1 (versionCode `37501`, bygget på spilversion `0.2.175`) er uploadet til den lukkede test 23. december 2026 sammen med den opdaterede Data safety-erklæring og sendt til gennemgang.
+- Butiksbeskrivelser og testerlister opdateret 24. december 2026 med en international profil, en særskilt dansk sektion og en forklaring af begrebet hygge – målrettet både engelsksprogede og danske spillere.
 
 ## 0.2.174.7 (21. december 2026)
 

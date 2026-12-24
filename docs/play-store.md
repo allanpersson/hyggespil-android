@@ -1,6 +1,6 @@
 # Google Play – Hygge Games
 
-Status pr. 23. december 2026.
+Status pr. 24. december 2026.
 
 ## App og konto
 
@@ -123,7 +123,10 @@ GitHub-releases. Både `tools/synk_spil.py` og en CI-kontrol stopper bygningen, 
 🔞-tekster eller voksenpuljer i assets.
 
 Play-materialet ligger i `fastlane/metadata/android/en-US` og `da-DK` (tekster, ikon, feature-graphic
-og seks skærmbilleder i 1080×1920).
+og seks skærmbilleder i 1080×1920). 24. december 2026 blev kort- og langbeskrivelserne på både
+engelsk og dansk samt testerlisterne på 12apptesters, IndieDevTest, AndroidTester.io og Twelve
+Testers opdateret med en international profil, en særskilt dansk sektion, en forklaring af ordet
+hygge og invitationen til familiehygge derhjemme og på farten.
 
 ## Næste skridt
 

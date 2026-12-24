@@ -1,15 +1,27 @@
-Hygge Games samler venner og familie om én skærm — telefon, tablet eller tv. Spil quiz, gåder, ordspil, musik- og filmquizzer, børnespil og festlege sammen.
+Hygge Games er et hyggeligt selskabsspil til familie og venner – skabt til hyggelige stunder derhjemme og på farten, med en særskilt dansk sektion og en international engelsk sektion.
 
-• Over 90 spil og titusindvis af spørgsmål, opgaver og kort
-• Quiz, sandt eller falsk, gåder, ordspil, gættelege og festlege
-• Musik- og filmquizzer efter årti, genre og tema
-• Børnespil med alderstilpassede spørgsmål
-• Spil sammen på én enhed — eller fra hver sin telefon med et fælles rum
-• Spillets data bliver på din enhed, og du behøver ingen konto
-• Virker offline, så en dårlig forbindelse ikke stopper aftenen
+Hvad er hygge?
+Hygge er den danske kunst at være sammen i et roligt tempo: at samles om bordet, dele et grin, nyde hinandens selskab og glemme tiden. I Hygge Games er sejren valgfri – samværet er pointen.
 
-Hovedindholdet er på dansk, og brugerfladen findes på dansk og engelsk.
+Én skærm, alle kan være med – derhjemme og på farten
+Saml familien derhjemme, eller tag spillet med på farten. Spil på én telefon, tablet eller tv – eller lad alle være med fra hver sin telefon med et fælles rum. Ingen konto, ingen præstationspres: vælg et spil, og kom i gang.
 
-Hygge Games er lavet til hyggelige aftener med venner og familie. Android-appen er gratis og støttes af et lille banner på forsiden — aldrig under et spil.
+En særskilt dansk sektion – og en engelsk sektion
+Brugerfladen findes på dansk og engelsk. Den danske sektion rummer 90+ spil og titusindvis af spørgsmål, opgaver og kort, bl.a. quiz, sandt eller falsk, gåder, ordspil, musik- og filmquizzer, børnespil og festlege. Den internationale engelske sektion har 13 spil klar på engelsk – bl.a. gættelege, sandt eller falsk, gåder, ordjagt, forbudte ord, «ville du hellere», «mest tilbøjelig til», «jeg har aldrig» og dybe samtaler.
 
+Indhold
+- 90+ spil og titusindvis af spørgsmål, opgaver og kort
+- Dansk og engelsk brugerflade
+- Særskilt dansk sektion og en voksende engelsk sektion med 13 spil
+- Quiz, sandt eller falsk, gåder, ordspil, gættelege og festlege
+- Musik- og filmquizzer efter årti, genre og tema
+- Børnespil med alderstilpassede spørgsmål
+- Spil sammen på én enhed – eller fra hver sin telefon med et fælles rum
+- Dine spildata bliver på din enhed, og du behøver ingen konto
+- Virker offline, så dårlig forbindelse ikke stopper aftenen
+
+Gratis at spille
+Android-appen er gratis og støttes af et lille banner på forsiden – aldrig under et spil.
+
+Home Assistant-udgaven
 Home Assistant-udgaven tilføjer lysautomation, fælles rum og oplæsning via Home Assistant.
