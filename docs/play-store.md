@@ -23,12 +23,13 @@ ansøges om produktion.
 - Spor: **Closed testing – Alpha** (`tracks/4698815585199844341`)
 - Lande/regioner: alle 178
 - Feedbackkanal: https://github.com/allanpersson/hyggespil/issues
-- Release: **0.2.175.1** (versionCode `37501`, spilversion `0.2.175`) med TwelveTesters SDK er
-  uploadet til den lukkede test og sendt til gennemgang 23. december 2026 sammen med den opdaterede
-  Data safety-erklæring. Forrige Play-release var **0.2.174.7** (versionCode `37407`) med
-  🔞-kategorien helt fjernet, godkendt og udgivet på sporet 21. december 2026 sammen med
-  Google-gruppen `twelvetesters--closed-testing@googlegroups.com`. 0.2.174.5, 0.2.174.6 og 0.2.175
-  var automatiske mellembyg og blev ikke uploadet til Play.
+- Release: **0.2.175.2** (versionCode `37502`, spilversion `0.2.175`) med TwelveTesters SDK 0.6.2
+  uploades til den lukkede test 24. december 2026. Forrige release var **0.2.175.1** (versionCode
+  `37501`) med SDK 0.6.1, som blev uploadet 23. december 2026 sammen med den opdaterede Data
+  safety-erklæring og verificeret fra Google Play på en rigtig telefon. Før det var **0.2.174.7**
+  (versionCode `37407`) med 🔞-kategorien helt fjernet, godkendt og udgivet på sporet 21. december
+  2026 sammen med Google-gruppen `twelvetesters--closed-testing@googlegroups.com`. 0.2.174.5,
+  0.2.174.6 og 0.2.175 var automatiske mellembyg og blev ikke uploadet til Play.
 - Testere: e-mail-listen **Hygge Games testere** har 1 bruger (`allanpersson81@gmail.com`).
   Derudover er Google-gruppen **Hygge Games testere** (`hygge-games-testere@googlegroups.com`,
   https://groups.google.com/g/hygge-games-testere) oprettet med «Alle kan deltage» og valgt som
@@ -60,16 +61,19 @@ ansøges om produktion.
   påmindelse via Twelve Testers); Allan tester fortsat partner-apps i gensidige sessioner. Daglige
   screenshot-check-ins er stadig påkrævet for partner-apps uden SDK’et; der findes ingen
   tester-side-automatik, og falske check-ins er i strid med reglerne.
-- **TwelveTesters Android SDK**: godkendt og aktiveret 23. december 2026. SDK v0.6.1 (MIT, kun
+- **TwelveTesters Android SDK**: godkendt og aktiveret 23. december 2026. SDK v0.6.2 (MIT, kun
   `INTERNET`-tilladelse) måler 15 sekunders forgrundstid pr. dag og erstatter testernes daglige
   screenshot-check-ins for den app, der har SDK’et indbygget. App-nøglen er oprettet under
-  **Connect the SDK** og indbygget i `HyggespilApplication.kt` i release **0.2.175.1** sammen med
-  JitPack-repository og dependency i Gradle. 0.2.175.1 er verificeret fra Google Play på en rigtig
-  telefon (SDK v0.6.1, versionCode 37501), og **Turn on SDK check-ins for testers** er slået til på
-  Twelve Testers-siden 23. december 2026. Data safety og privatlivspolitik (engelsk, dansk og
-  `PRIVACY.md`) er opdateret med App activity › App interactions, App info and performance ›
-  Diagnostics og Device or other IDs (formål App functionality). SDK’et skal fjernes igen før en
-  produktionsudgivelse.
+  **Connect the SDK** og indbygget i `HyggespilApplication.kt` sammen med JitPack-repository og
+  dependency i Gradle. 0.2.175.1 (SDK 0.6.1, versionCode 37501) blev verificeret fra Google Play på
+  en rigtig telefon, og **Turn on SDK check-ins for testers** blev slået til 23. december 2026; SDK-
+  siden viste 3 aktive linkede testere og 7 min. 29 sek. samlet tid 24. december 2026. SDK 0.6.2 er
+  en valgfri opdatering, der henter en remote usage-sync-konfiguration (cachet med ETag) til brug
+  efter check-in; daglige check-ins og app-nøgle/API/initialisering er uændrede. Den er indbygget i
+  **0.2.175.2** (versionCode 37502) og uploadet 24. december 2026. Data safety og privatlivspolitik
+  (engelsk, dansk og `PRIVACY.md`) er opdateret med App activity › App interactions, App info and
+  performance › Diagnostics og Device or other IDs (formål App functionality). SDK’et skal fjernes
+  igen før en produktionsudgivelse.
 - **Kræver Android-app/credits (ikke oprettet)**: Testers Community (gratis community-app, tjen
   credits ved at teste andres apps), Closed Test Pro (companion-app, test 12 apps for 60 credits),
   Get12Testers (test 3 apps = 60 credits), TestHiveClub (200 point), AndroidTesters.today (gratis
@@ -130,9 +134,10 @@ hygge og invitationen til familiehygge derhjemme og på farten.
 
 ## Næste skridt
 
-1. Følg op på de 3 testere, der har fået påmindelse om at installere 0.2.175.1, og få dem til at linke SDK’et med engangskoden.
-2. Følg Googles gennemgang af 0.2.175.1 og den opdaterede Data safety-erklæring.
+1. Følg Googles gennemgang af 0.2.175.2 (SDK 0.6.2). Når den er godkendt: installer og åbn den én gang på telefonen, så Twelve Testers registrerer SDK 0.6.2.
+2. Følg op på testerne, så de installerer den nye version og linker SDK’et med engangskoden.
 3. Få mindst 12 testere tilmeldt via Google-gruppen og testerkanalerne, og sørg for at de er aktive i 14 sammenhængende dage.
-4. Link AdMob-appen til butikssiden og få AdMobs app-gennemgang.
-5. Ansøg om produktion i Play Console, når 12 testere har været tilmeldt i 14 dage. **Fjern TwelveTesters SDK’et før produktionsudgivelsen.**
-6. Efter produktion: overvåg anmeldelser, nedbrud og indtjening i Play Console og AdMob.
+4. Følg Twelve Testers’ SDK-side og GitHub-repoet for nye SDK-versioner (senest 0.6.2, 24. december 2026).
+5. Link AdMob-appen til butikssiden og få AdMobs app-gennemgang.
+6. Ansøg om produktion i Play Console, når 12 testere har været tilmeldt i 14 dage. **Fjern TwelveTesters SDK’et før produktionsudgivelsen.**
+7. Efter produktion: overvåg anmeldelser, nedbrud og indtjening i Play Console og AdMob.

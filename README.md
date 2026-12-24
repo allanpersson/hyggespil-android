@@ -15,7 +15,7 @@ så den kan spilles uden forbindelse til Home Assistant.
 Rettelser, der kun vedrører Android-appen, får et fjerde tal (`0.2.174.3`). CI tjekker jævnligt, om
 der er en ny spilversion, den skal bygge.
 
-**Seneste version:** `0.2.175.1` (versionCode `37501`).
+**Seneste version:** `0.2.175.2` (versionCode `37502`).
 
 ## Google Play
 
@@ -26,7 +26,7 @@ Appen er oprettet i Google Play Console som den gratis app **Hygge Games**:
 - **Kategori:** Spil › Trivia
 - **Butiksside:** engelsk (standard) og dansk i `fastlane/metadata/android/`
 - **Privatlivspolitik:** https://allanpersson.github.io/hyggespil/privacy.html (dansk: `privacy-da.html`)
-- **Status:** Lukket test (Closed testing – Alpha) med 0.2.175.1 og 178 lande/regioner. Produktion
+- **Status:** Lukket test (Closed testing – Alpha) med 0.2.175.2 og 178 lande/regioner. Produktion
   kræver, at testsporet har mindst **12 tilmeldte testere i 14 dage**. Appen er også listet på
   gratis tester-boards: https://12apptesters.eu/app.php?id=81,
   https://indiedevtest.com/apps/cmxxjljg900g801pb2fln1yb8-hygge-games,
@@ -51,8 +51,8 @@ voksenafsnittet, låst bag aldersbekræftelse og en kode, brugeren selv vælger.
 
 ### Automatiske check-ins i den lukkede test (TwelveTesters SDK)
 
-Closed-testing-builds indeholder **TwelveTesters Android SDK 0.6.1** fra JitPack
-(`com.github.twelvetesters:twelvetesters-android-sdk:0.6.1`). Det initialiseres i
+Closed-testing-builds indeholder **TwelveTesters Android SDK 0.6.2** fra JitPack
+(`com.github.twelvetesters:twelvetesters-android-sdk:0.6.2`). Det initialiseres i
 `HyggespilApplication.kt` med den offentlige app-nøgle fra Twelve Testers. Testere kan linke appen
 med en engangskode og derefter få automatiske daglige check-ins efter 15 sekunders brug af appen;
 screenshot-check-ins virker fortsat som alternativ. SDK'et bruger kun appens eksisterende
@@ -115,8 +115,8 @@ Assistants panel. App'en her er den **lokale** udgave til telefon og tablet.
 
 ```bash
 python tools/synk_spil.py ../hyggespil-hacs   # kopiér spillets filer ind i assets
-gradle assembleRelease -PversionName=0.2.175.1   # APK
-gradle bundleRelease -PversionName=0.2.175.1     # AAB til Play
+gradle assembleRelease -PversionName=0.2.175.2   # APK
+gradle bundleRelease -PversionName=0.2.175.2     # AAB til Play
 ```
 
 CI gør det samme automatisk (`.github/workflows/apk.yml`) og lægger begge filer på en release med
