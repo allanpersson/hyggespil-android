@@ -2,7 +2,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <!-- Internettet bruges KUN, når man selv opretter eller deltager i et
-         fælles rum fra hver sin telefon (krypteret via ntfy.sh). Uden et rum
+         fælles rum fra hver sin telefon (krypteret via åbne ntfy-kompatible
+         tjenester). Uden et rum
          foregår alt lokalt i appen. -->
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- Annoncer (AdMob) bruger reklame-id til relevans og måling. -->

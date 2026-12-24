@@ -1,5 +1,13 @@
 # Ændringslog – Hygge Games til Android
 
+## 0.2.179 (24. december 2026)
+
+- Spil sammen virker igen: forbindelsen bruger nu åbne ntfy-kompatible servere med automatisk reserveserver og viser forståelige fejl i stedet for «Failed to fetch».
+- Nemmere rum: opret eller deltag med kode, kopiér koden, live deltagerliste, og værten vælger spil direkte fra det normale spiloverblik i stedet for en dropdown i rummet.
+- Rummet er koblet til grupper og personer: værtsnavn vælges fra gruppens spillere, gæster kan vælge kendte personer, og deltagerne deler spørgsmålshistorik på navnet.
+- Opdateret privatlivspolitik og dokumentation til de åbne beskedtjenester.
+- Release 0.2.179 (versionCode `37900`, bygget på spilversion `0.2.179`) med TwelveTesters SDK 0.6.2 er bygget, verificeret og uploadet til den lukkede test og sendt til gennemgang 24. december 2026.
+
 ## 0.2.178 (24. december 2026)
 
 - Ny første-gangs onboarding: vælg gruppe, spillere med valgfri alder samt læs-op- og lydindstillinger. Sprog kan vælges med det samme, og udkast bevares ved sprogskift.
