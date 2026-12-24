@@ -123,11 +123,11 @@ s = kræv(s,
         "   adgangsbillet til at komme i gang. */",
         "/* ---- første gangs start: to spillere – ingen data fra udvikleren følger med ---- */\n"
         "const FMT='hs_forst';", "ext.js")
-m = re.search(r"\n \$\{UDEN_VOKSEN\?'':`<div class=\"card\".*?`\}</div>`;", s, re.S)
+m = re.search(r"\n \$\{UDEN_VOKSEN\?'':`<details class=\"onb-adult\">.*?</details>`\}\n </div>`;", s, re.S)
 if not m:
     raise SystemExit("ext.js: velkomstkort for voksne ikke fundet")
 s = s[:m.start()] + "\n </div>`;" + s[m.end():]
-s = kræv(s, " d.querySelector('#fx').onclick=()=>{if(gem())gate()};\n", "", "ext.js")
+s = kræv(s, " if(d.querySelector('#fx'))d.querySelector('#fx').onclick=()=>{if(gem())gate()};\n", "", "ext.js")
 skriv("ext.js", s)
 
 # hs2.js: fjern gruppen «🔞 XXX» og det tilhørende «Random 🔞»-spil.
