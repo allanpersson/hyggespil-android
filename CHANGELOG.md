@@ -1,5 +1,14 @@
 # Ændringslog – Hygge Games til Android
 
+## 0.2.177 (24. december 2026)
+
+- Rettet talformat i gæt-spillene: både komma og punktum accepteres som decimal (fx 42,195 og 42.195), så 42.195 ikke længere tolkes som 42195 (toogfyrre tusind).
+- Spørgsmål i talpuljen gentages ikke længere på tværs af «Tættest på» og «Fugl, fisk eller midtimellem», før puljen er tom; nære dubletter i tal- og børnepuljerne er fjernet.
+- Alle tal-spørgsmål har nu en enhed, som vises tydeligt under spørgsmålet og i inputfeltet; årstal og atomnumre har fået enhed.
+- Rettet planet-spørgsmålene, så Mars og Merkur bruger «jorddage» i stedet for «dage».
+- Spilskærmen er gjort mere kompakt på telefoner, så indholdet passer uden unødig scroll, og Android-statusområdet bruger mindre plads.
+- Release 0.2.177 (versionCode `37700`, bygget på spilversion `0.2.177`) med TwelveTesters SDK 0.6.2 er bygget, verificeret og uploadet til den lukkede test og sendt til gennemgang 24. december 2026.
+
 ## 0.2.176 (24. december 2026)
 
 - Rettet værktøjslinjen, der kunne dække første linje af et spørgsmål: kortet placeres nu altid lige under den faste bjælke.
