@@ -1,5 +1,12 @@
 # Ændringslog – Hygge Games til Android
 
+## 0.2.180 (25. december 2026)
+
+- Frie svar i Spil sammen: den spiller, hvis tur det er, får nu et svarfelt og en «Svar»-knap. Rigtigt eller forkert svar vises med point.
+- «Næste →» virker igen. Tidligere blev selve klik-hændelsen sendt videre som puljenavn, så spillet sagde «Puljen er tom».
+- Frie svar understøttes nu også i Home Assistant-rummet.
+- Release 0.2.180 (versionCode `38000`, bygget på spilversion `0.2.180`) med TwelveTesters SDK 0.6.2 er bygget, verificeret og uploadet til den lukkede test og sendt til gennemgang 25. december 2026.
+
 ## 0.2.179 (24. december 2026)
 
 - Spil sammen virker igen: forbindelsen bruger nu åbne ntfy-kompatible servere med automatisk reserveserver og viser forståelige fejl i stedet for «Failed to fetch».

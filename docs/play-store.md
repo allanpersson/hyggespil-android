@@ -23,11 +23,12 @@ ansøges om produktion.
 - Spor: **Closed testing – Alpha** (`tracks/4698815585199844341`)
 - Lande/regioner: alle 178
 - Feedbackkanal: https://github.com/allanpersson/hyggespil/issues
-- Release: **0.2.179** (versionCode `37900`, spilversion `0.2.179`) med TwelveTesters SDK 0.6.2
-  og rettelser til Spil sammen (stabil forbindelse, nemmere rum og spil valgt fra forsiden) er
-  uploadet til den lukkede test og sendt til gennemgang 24. december 2026. Forrige release var
-  **0.2.178** (versionCode `37800`), **0.2.177** (versionCode `37700`) og **0.2.176**
-  (versionCode `37600`), som blev godkendt og udgivet på sporet 24. december 2026. Før det var **0.2.175.2**
+- Release: **0.2.180** (versionCode `38000`, spilversion `0.2.180`) med TwelveTesters SDK 0.6.2
+  og rettelser til frie svar og «Næste →» i Spil sammen er uploadet til den lukkede test og sendt
+  til gennemgang 25. december 2026. Forrige release var **0.2.179** (versionCode `37900`), som blev
+  godkendt og udgivet på sporet 25. december 2026, samt **0.2.178** (versionCode `37800`),
+  **0.2.177** (versionCode `37700`) og **0.2.176** (versionCode `37600`), som blev godkendt og
+  udgivet på sporet 24. december 2026. Før det var **0.2.175.2**
   (versionCode `37502`, spilversion `0.2.175`) med SDK 0.6.2, som blev uploadet 24. december
   2026. Før det var **0.2.175.1** (versionCode `37501`) med SDK 0.6.1, som blev uploadet
   23. december 2026 sammen med den opdaterede Data safety-erklæring og verificeret fra Google
@@ -76,8 +77,9 @@ ansøges om produktion.
   en valgfri opdatering, der henter en remote usage-sync-konfiguration (cachet med ETag) til brug
   efter check-in; daglige check-ins og app-nøgle/API/initialisering er uændrede. Den er indbygget i
   **0.2.175.2** (versionCode 37502) og videreført uændret i **0.2.176** (versionCode 37600),
-  **0.2.177** (versionCode 37700), **0.2.178** (versionCode 37800) og **0.2.179** (versionCode
-  37900); 0.2.179 er uploadet og sendt til gennemgang 24. december 2026.
+  **0.2.177** (versionCode 37700), **0.2.178** (versionCode 37800), **0.2.179** (versionCode
+  37900) og **0.2.180** (versionCode 38000); 0.2.180 er uploadet og sendt til gennemgang
+  25. december 2026.
   Data safety og privatlivspolitik
   (engelsk, dansk og `PRIVACY.md`) er opdateret med App activity › App interactions, App info and
   performance › Diagnostics og Device or other IDs (formål App functionality). SDK’et skal fjernes
@@ -142,7 +144,7 @@ hygge og invitationen til familiehygge derhjemme og på farten.
 
 ## Næste skridt
 
-1. Følg Googles gennemgang af 0.2.179 (SDK 0.6.2), som er sendt til gennemgang 24. december 2026. Når den er godkendt: installer og åbn den én gang på telefonen, og lad testerne opdatere.
+1. Følg Googles gennemgang af 0.2.180 (SDK 0.6.2), som er sendt til gennemgang 25. december 2026. Når den er godkendt: installer og åbn den én gang på telefonen, og lad testerne opdatere.
 2. Følg op på testerne, så de installerer den nye version og linker SDK’et med engangskoden.
 3. Få mindst 12 testere tilmeldt via Google-gruppen og testerkanalerne, og sørg for at de er aktive i 14 sammenhængende dage.
 4. Overvåg nye SDK-versioner: `overvaag.yml` tjekker nu dagligt GitHub-repoet `twelvetesters/twelvetesters-android-sdk` og fejler, hvis en nyere version end den i `app/build.gradle.kts` findes (senest 0.6.2, 24. december 2026).
