@@ -1,5 +1,11 @@
 # Ændringslog – Hygge Games til Android
 
+## 0.2.181 (25. december 2026)
+
+- Enhed (fx km, kg eller meter) vises nu på frie spørgsmål i Spil sammen og sammen med facit.
+- «Tættest på» og «Fugl, fisk eller midtimellem» er nu fælles gæt-spil, hvor alle svarer samtidig fra hver sin telefon. Når alle har gættet – eller værten trykker «Afslør nu» – vises facit, og den tætteste får point.
+- Release 0.2.181 (versionCode `38100`, bygget på spilversion `0.2.181`) med TwelveTesters SDK 0.6.2 er bygget, verificeret og uploadet til den lukkede test og sendt til gennemgang 25. december 2026.
+
 ## 0.2.180 (25. december 2026)
 
 - Frie svar i Spil sammen: den spiller, hvis tur det er, får nu et svarfelt og en «Svar»-knap. Rigtigt eller forkert svar vises med point.
